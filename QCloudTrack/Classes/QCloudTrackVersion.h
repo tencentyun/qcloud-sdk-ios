@@ -5,7 +5,7 @@
 
 #ifndef QCloudTrackModuleVersion_h
 #define QCloudTrackModuleVersion_h
-#define QCloudTrackModuleVersionNumber 605005
+#define QCloudTrackModuleVersionNumber 605009
 
 //dependency
 

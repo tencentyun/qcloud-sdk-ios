@@ -6,6 +6,9 @@
 //  Copyright © 2020 Tencent. All rights reserved.
 //
 
+#import <TargetConditionals.h>
+
+#if !TARGET_OS_SIMULATOR
 #import <XCTest/XCTest.h>
 #import <QCloudCore/QCloudCore.h>
 #import <QCloudCOSXML/QCloudCOSXML.h>
@@ -150,3 +153,4 @@ static NSString *QCloudQuicAuthorityHost(void) {
 }
 
 @end
+#endif

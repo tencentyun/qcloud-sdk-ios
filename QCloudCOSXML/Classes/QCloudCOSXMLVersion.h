@@ -5,7 +5,7 @@
 
 #ifndef QCloudCOSXMLModuleVersion_h
 #define QCloudCOSXMLModuleVersion_h
-#define QCloudCOSXMLModuleVersionNumber 605007
+#define QCloudCOSXMLModuleVersionNumber 605009
 
 //dependency
 

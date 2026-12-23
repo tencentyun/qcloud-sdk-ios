@@ -105,8 +105,10 @@ RFC 2616 中定义的过期时间，将作为 Object 元数据保存
 @property (strong, nonatomic) NSString *expires;
 @property (strong, nonatomic) NSString *contentSHA1;
 /**
-对象的存储级别，枚举值：STANDARD（QCloudCOSStorageStandard），STANDARD_IA（QCloudCOSStorageStandardIA），
- ARCHIVE（QCloudCOSStorageARCHIVE）。默认值：STANDARD（QCloudCOSStorageStandard）
+对象的存储级别。
+ 支持单 AZ 与多 AZ 全系列存储类型，含 Express 系列（EXPRESS/MAZ_EXPRESS/EXPRESS_LITE/MAZ_EXPRESS_LITE，白名单，仅 newcos）
+ 与冷存储（COLD/MAZ_COLD，白名单，newcos 和老 COS 均支持）。
+ 默认值：STANDARD（QCloudCOSStorageStandard）。
 */
 @property (assign, nonatomic) QCloudCOSStorageClass storageClass;
 /**

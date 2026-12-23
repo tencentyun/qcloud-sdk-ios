@@ -10,7 +10,7 @@ Pod::Spec.new do |s|
   s.name             = "QCloudCore"
 
 
-s.version              = "6.5.7"
+s.version              = "6.5.9"
 
 
 
@@ -31,8 +31,6 @@ QCloudCore--腾讯云iOS-SDK Foundation。提供腾讯云iOS相关SDK的基础�
   s.license          = 'MIT'
   s.author           = { "QCloud Terminal Team" => "QCloudTerminalTeam" }
   s.source           = { :git => "https://github.com/tencentyun/qcloud-sdk-ios.git", :tag => s.version.to_s }
-  s.pod_target_xcconfig = { 'EXCLUDED_ARCHS[sdk=iphonesimulator*]' => 'arm64' }
-  s.user_target_xcconfig = { 'EXCLUDED_ARCHS[sdk=iphonesimulator*]' => 'arm64' }
   # s.social_media_url = 'https://twitter.com/<TWITTER_USERNAME>'
   s.ios.deployment_target = '10.0'
   s.osx.deployment_target = "10.13"
@@ -46,7 +44,7 @@ QCloudCore--腾讯云iOS-SDK Foundation。提供腾讯云iOS相关SDK的基础�
       default.osx.deployment_target = "10.13"
       default.source_files = 'QCloudCore/Classes/Base/**/*'
       default.osx.exclude_files = 'QCloudCore/Classes/Base/QCloudNetDetect/**/*'
-      default.ios.dependency "QCloudTrack/Beacon","6.5.5"
+      default.ios.dependency "QCloudTrack/Beacon","6.5.9"
   end
   
   s.subspec 'WithoutMTA' do |withoutMTA|

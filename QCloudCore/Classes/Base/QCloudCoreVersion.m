@@ -1,5 +1,5 @@
 #import "QCloudCoreVersion.h"
-NSString *const QCloudCoreModuleVersion = @"6.5.7";
+NSString *const QCloudCoreModuleVersion = @"6.5.9";
 NSString *const QCloudCoreModuleName = @"QCloudCore";
 @interface QCloudQCloudCoreLoad : NSObject
 @end

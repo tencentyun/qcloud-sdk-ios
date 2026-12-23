@@ -94,7 +94,10 @@ RFC 2616 中定义用于指示资源的MIME类型，将作为 Object 元数据�
 @property (nonatomic, assign) NSInteger trafficLimit;
 
 /**
- 对象的存储级别
+ 对象的存储级别。
+ 支持单 AZ 与多 AZ 全系列存储类型，含 Express 系列（EXPRESS/MAZ_EXPRESS/EXPRESS_LITE/MAZ_EXPRESS_LITE，白名单，仅 newcos）
+ 与冷存储（COLD/MAZ_COLD，白名单，newcos 和老 COS 均支持）。
+ 默认值：STANDARD（QCloudCOSStorageStandard）。
  */
 @property (assign, nonatomic) QCloudCOSStorageClass storageClass;
 

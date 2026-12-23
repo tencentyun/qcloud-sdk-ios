@@ -43,7 +43,10 @@ NS_ASSUME_NONNULL_BEGIN
     */
 @property (strong, nonatomic) NSString *bucket;
 /**
-    存储级别，枚举值：Standard, Standard_IA；默认值：原存储桶级别
+    存储级别。
+    支持单 AZ 与多 AZ 全系列存储类型，含 Express 系列（EXPRESS/MAZ_EXPRESS/EXPRESS_LITE/MAZ_EXPRESS_LITE，白名单，仅 newcos）
+    与冷存储（COLD/MAZ_COLD，白名单，newcos 和老 COS 均支持）。
+    默认值：原存储桶级别。
     */
 @property (assign, nonatomic) QCloudCOSStorageClass storageClass;
 @end

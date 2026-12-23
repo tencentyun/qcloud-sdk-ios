@@ -30,6 +30,14 @@ QCloudCOSStorageClass QCloudCOSStorageClassDumpFromString(NSString *key) {
         return QCloudCOSStorageCOLD;
     } else if ([key isEqualToString:@"MAZ_COLD"]) {
         return QCloudCOSStorageMAZ_COLD;
+    } else if ([key isEqualToString:@"EXPRESS"]) {
+        return QCloudCOSStorageEXPRESS;
+    } else if ([key isEqualToString:@"MAZ_EXPRESS"]) {
+        return QCloudCOSStorageMAZ_EXPRESS;
+    } else if ([key isEqualToString:@"EXPRESS_LITE"]) {
+        return QCloudCOSStorageEXPRESS_LITE;
+    } else if ([key isEqualToString:@"MAZ_EXPRESS_LITE"]) {
+        return QCloudCOSStorageMAZ_EXPRESS_LITE;
     }
     return 0;
 }
@@ -64,6 +72,18 @@ NSString *QCloudCOSStorageClassTransferToString(QCloudCOSStorageClass type) {
         }
         case QCloudCOSStorageMAZ_COLD: {
             return @"MAZ_COLD";
+        }
+        case QCloudCOSStorageEXPRESS: {
+            return @"EXPRESS";
+        }
+        case QCloudCOSStorageMAZ_EXPRESS: {
+            return @"MAZ_EXPRESS";
+        }
+        case QCloudCOSStorageEXPRESS_LITE: {
+            return @"EXPRESS_LITE";
+        }
+        case QCloudCOSStorageMAZ_EXPRESS_LITE: {
+            return @"MAZ_EXPRESS_LITE";
         }
         default:
             return nil;

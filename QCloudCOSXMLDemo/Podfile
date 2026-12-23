@@ -1,5 +1,6 @@
 require 'pathname'
 source "https://github.com/CocoaPods/Specs"
+platform :ios, '15.0'
 use_frameworks!
 
 target 'QCloudCOSXMLDemo' do
@@ -18,3 +19,57 @@ target 'QCloudCOSXMLDemoTests' do
 end
 end
 
+post_install do |installer|
+  # Keep the SDK podspecs compatible with their supported deployment targets.
+  # Only the Demo and its dependencies need the newer Xcode deployment target.
+  installer.pods_project.targets.each do |pod_target|
+    pod_target.build_configurations.each do |config|
+      config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '15.0'
+      config.build_settings['EXCLUDED_ARCHS[sdk=iphonesimulator*]'] = ''
+
+      case pod_target.name
+      when 'QCloudQuic', 'TencentCloudLogProducer'
+        # CocoaPods can still build these static framework targets as dependencies.
+        # Build only the generated dummy source on the simulator.
+        config.build_settings['EXCLUDED_SOURCE_FILE_NAMES[sdk=iphonesimulator*]'] =
+          pod_target.source_build_phase.files_references.map(&:display_name).reject { |name| name.end_with?('-dummy.m') }
+      when 'QCloudTrack'
+        config.build_settings['EXCLUDED_SOURCE_FILE_NAMES[sdk=iphonesimulator*]'] =
+          %w[QCloudCLSTrackService.m QCloudClsLifecycleCredentialProvider.m QCloudClsSessionCredentials.m]
+      end
+    end
+  end
+
+  installer.aggregate_targets.each do |aggregate_target|
+    aggregate_target.xcconfigs.each do |configuration, xcconfig|
+      xcconfig.attributes['EXCLUDED_ARCHS[sdk=iphonesimulator*]'] = ''
+      # Only expand these linker flags when the selected SDK is iphoneos.
+      # A second OTHER_LDFLAGS setting with $(inherited) would also inherit the
+      # original, unfiltered flags on the simulator.
+      linker_flags = xcconfig.other_linker_flags
+      device_flags = Xcodeproj::Config.new
+      device_flags.other_linker_flags[:frameworks] = linker_flags[:frameworks] & %w[QCloudQuic Tquic TencentCloudLogProducer openssl]
+      device_flags.other_linker_flags[:libraries] = linker_flags[:libraries] & %w[curl]
+      linker_flags[:frameworks].subtract(device_flags.other_linker_flags[:frameworks])
+      linker_flags[:libraries].subtract(device_flags.other_linker_flags[:libraries])
+      xcconfig.attributes['QCLOUD_DEVICE_LDFLAGS[sdk=iphoneos*]'] = device_flags.to_hash.fetch('OTHER_LDFLAGS', '')
+      linker_flags[:simple].add('$(QCLOUD_DEVICE_LDFLAGS)')
+      xcconfig.save_as(aggregate_target.xcconfig_path(configuration))
+    end
+
+    # CocoaPods copies these artifacts independently of linker flags. Also
+    # remove stale device-only copies when rebuilding an existing simulator app.
+    device_artifacts = {
+      aggregate_target.embed_frameworks_script_path => ['install_framework', 'Tquic.framework', '${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}'],
+      aggregate_target.copy_resources_script_path => ['install_resource', 'TencentCloudLogProducer.bundle', '${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}']
+    }
+    device_artifacts.each do |script_path, (command, artifact, destination)|
+      next unless script_path.exist?
+
+      script = script_path.read.gsub(/^  #{command} ("[^"\n]*\/#{Regexp.escape(artifact)}")$/) do |install_line|
+        "  if [[ \"$PLATFORM_NAME\" != \"iphonesimulator\" ]]; then\n  #{install_line}\n  else\n    rm -rf \"#{destination}/#{artifact}\"\n  fi"
+      end
+      script_path.write(script)
+    end
+  end
+end

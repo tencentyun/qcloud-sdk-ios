@@ -885,6 +885,8 @@ NSString *detemineFileMemeType(NSURL *filePathURL, NSString *fileName) {
         @"cgm" : @"image/cgm",
         @"g3" : @"image/g3fax",
         @"gif" : @"image/gif",
+        @"heic" : @"image/heic",
+        @"heif" : @"image/heif",
         @"ief" : @"image/ief",
         @"jpeg" : @"image/jpeg",
         @"jpg" : @"image/jpeg",

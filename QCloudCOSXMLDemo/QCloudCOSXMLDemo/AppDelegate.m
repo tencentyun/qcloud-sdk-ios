@@ -7,6 +7,7 @@
 //
 
 #import "AppDelegate.h"
+#import <TargetConditionals.h>
 #import <QCloudCOSXML/QCloudCOSXML.h>
 
 #import <UserNotifications/UserNotifications.h>
@@ -39,13 +40,18 @@
 }
 
 - (void)setupCOSXMLShareService {
-    
+    SecretStorage *secrets = [SecretStorage sharedInstance];
+    if (secrets.region.length == 0) {
+        NSLog(@"Skipping default COS service: key.json is missing region.");
+        return;
+    }
+
     QCloudServiceConfiguration *configuration = [QCloudServiceConfiguration new];
 
-    configuration.appID = [SecretStorage sharedInstance].appID;
+    configuration.appID = secrets.appID;
     configuration.signatureProvider = self;
     QCloudCOSXMLEndPoint *endpoint = [[QCloudCOSXMLEndPoint alloc] init];
-    endpoint.regionName = [SecretStorage sharedInstance].region;
+    endpoint.regionName = secrets.region;
     configuration.endpoint = endpoint;
 
     [QCloudCOSXMLService registerDefaultCOSXMLWithConfiguration:configuration];
@@ -71,6 +77,7 @@
     } length:16];
     [QCloudLogger sharedLogger].aesKey = keyData;
     [QCloudLogger sharedLogger].aesIv = ivData;
+#if !TARGET_OS_SIMULATOR
     QCloudCLSLoggerOutput * clsOutput = [[QCloudCLSLoggerOutput alloc]initWithTopicId:@"5edf1c8b-160c-43d5-8506-0a8621a3fa73" endpoint:@"ap-guangzhou.cls.tencentcs.com"];
 //    [clsOutput setupPermanentCredentialsSecretId:@"" secretKey:@""];
     [clsOutput setupCredentialsRefreshBlock:^QCloudCredential * _Nonnull{
@@ -98,6 +105,7 @@
         return credential;
     }];
     [[QCloudLogger sharedLogger] addLogger:clsOutput];
+#endif
     
 //    QCloudCLSTrackService * service = [[QCloudCLSTrackService alloc]initWithTopicId:@"c09216e3-ade5-4725-a03e-4b61e32ff4b8" endpoint:@"ap-guangzhou.cls.tencentcs.com"];
 //        

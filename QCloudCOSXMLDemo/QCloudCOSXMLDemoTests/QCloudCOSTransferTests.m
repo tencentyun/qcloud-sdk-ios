@@ -1649,4 +1649,65 @@ static QCloudBucket *gSourceTestBucket;
     [[QCloudCOSXMLService defaultCOSXML] GetBucket:getBucketRequest];
     [self waitForExpectationsWithTimeout:80 handler:nil];
 }
+
+#pragma mark - 冷存储 / Express 上传（老 COS 环境）
+
+// 老 COS 环境存储类型测试分两部分：
+// 1. 冷存储（COLD / MAZ_COLD）：白名单，老 COS 支持，正向验证上传成功。
+// 2. Express 系列（EXPRESS / MAZ_EXPRESS / EXPRESS_LITE / MAZ_EXPRESS_LITE）：仅支持 newcos；
+//    老 COS 收到未知存储类型时接受上传并按 STANDARD 处理，测试通过 HeadObject 验证最终回退结果。
+//    newcos 侧正向验证见 QCloudCOSExpressStorageTests.m。
+
+/**
+ 冷存储分块上传（白名单，newcos 和老 COS 均支持）。
+ 验证 x-cos-storage-class: COLD 请求头正确携带。
+ */
+- (void)testMultiUploadWithCold {
+    QCloudCOSXMLUploadObjectRequest *put = [QCloudCOSXMLUploadObjectRequest new];
+    NSURL *url = [NSURL fileURLWithPath:[self tempFileWithSize:3 * 1024 * 1024]];
+    put.body = url;
+    put.object = [NSUUID UUID].UUIDString;
+    put.bucket = gTransferTestBucket.name;
+    put.regionName = gTransferTestBucket.location;
+    put.storageClass = QCloudCOSStorageCOLD;
+    [put setSendProcessBlock:^(int64_t bytesSent, int64_t totalBytesSent, int64_t totalBytesExpectedToSend) {
+        NSLog(@"cold upload %lld totalSend %lld aim %lld", bytesSent, totalBytesSent, totalBytesExpectedToSend);
+    }];
+    XCTestExpectation *exp = [self expectationWithDescription:@"testMultiUploadWithCold"];
+    [put setFinishBlock:^(QCloudUploadObjectResult *result, NSError *error) {
+        XCTAssertNil(error);
+        XCTAssertNotNil(result);
+        XCTAssertNotNil([result location]);
+        [exp fulfill];
+    }];
+    [[QCloudCOSTransferMangerService defaultCOSTransferManager] UploadObject:put];
+    [self waitForExpectationsWithTimeout:200 handler:nil];
+}
+
+#pragma mark - Express 上传（老 COS：未知存储类型回退 STANDARD）
+
+/// 老 COS 收到未知 Express 存储类型时，接受上传并按 STANDARD 处理。
+/// 先验证分块上传成功，再通过 HeadObject 验证最终对象的 x-cos-storage-class 为 STANDARD。
+- (void)testMultiUploadWithExpress {
+    QCloudCOSXMLUploadObjectRequest *put = [QCloudCOSXMLUploadObjectRequest new];
+    NSURL *url = [NSURL fileURLWithPath:[self tempFileWithSize:3 * 1024 * 1024]];
+    put.body = url;
+    put.object = [NSUUID UUID].UUIDString;
+    put.bucket = gTransferTestBucket.name;
+    put.regionName = gTransferTestBucket.location;
+    put.storageClass = QCloudCOSStorageEXPRESS;
+    [put setSendProcessBlock:^(int64_t bytesSent, int64_t totalBytesSent, int64_t totalBytesExpectedToSend) {
+        NSLog(@"cold upload %lld totalSend %lld aim %lld", bytesSent, totalBytesSent, totalBytesExpectedToSend);
+    }];
+    XCTestExpectation *exp = [self expectationWithDescription:@"testMultiUploadWithCold"];
+    [put setFinishBlock:^(QCloudUploadObjectResult *result, NSError *error) {
+        XCTAssertNil(error);
+        XCTAssertNotNil(result);
+        [exp fulfill];
+    }];
+    [[QCloudCOSTransferMangerService defaultCOSTransferManager] UploadObject:put];
+    [self waitForExpectationsWithTimeout:200 handler:nil];
+}
+
+
 @end

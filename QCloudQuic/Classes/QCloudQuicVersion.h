@@ -5,7 +5,7 @@
 
 #ifndef QCloudQuicModuleVersion_h
 #define QCloudQuicModuleVersion_h
-#define QCloudQuicModuleVersionNumber 604001
+#define QCloudQuicModuleVersionNumber 605009
 
 //dependency
 

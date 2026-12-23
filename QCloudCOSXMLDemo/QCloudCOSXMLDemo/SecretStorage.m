@@ -28,6 +28,12 @@
     self.appID = dict[@"appId"];
     self.uin = dict[@"uin"];
     self.region = dict[@"region"];
+    NSDictionary *newcos = dict[@"newcos"];
+    self.newcosAppID = newcos[@"appId"];
+    self.newcosSecretID = newcos[@"secretID"];
+    self.newcosSecretKey = newcos[@"secretKey"];
+    self.newcosBucketSingapore = newcos[@"bucketSingapore"];
+    self.newcosBucketGuangzhou = newcos[@"bucketGuangzhou"];
     return self;
 }
 @end

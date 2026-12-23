@@ -988,4 +988,59 @@ static NSString * const kServiceCustomHTTP = @"service_custom_http";
     XCTAssertEqualObjects(data.serverURL, QCloudTestURL(@"https", QCloudTestCOSHost(@"bucket-1250000000", @"ap-guangzhou"), @""));
 }
 
+#pragma mark - 存储类型枚举转换（Express 系列 + 冷存储）
+
+- (void)testStorageClassDumpFromString_Express {
+    XCTAssertEqual(QCloudCOSStorageClassDumpFromString(@"EXPRESS"), QCloudCOSStorageEXPRESS);
+    XCTAssertEqual(QCloudCOSStorageClassDumpFromString(@"MAZ_EXPRESS"), QCloudCOSStorageMAZ_EXPRESS);
+    XCTAssertEqual(QCloudCOSStorageClassDumpFromString(@"EXPRESS_LITE"), QCloudCOSStorageEXPRESS_LITE);
+    XCTAssertEqual(QCloudCOSStorageClassDumpFromString(@"MAZ_EXPRESS_LITE"), QCloudCOSStorageMAZ_EXPRESS_LITE);
+}
+
+- (void)testStorageClassDumpFromString_Cold {
+    XCTAssertEqual(QCloudCOSStorageClassDumpFromString(@"COLD"), QCloudCOSStorageCOLD);
+    XCTAssertEqual(QCloudCOSStorageClassDumpFromString(@"MAZ_COLD"), QCloudCOSStorageMAZ_COLD);
+}
+
+- (void)testStorageClassDumpFromString_ExistingValues {
+    XCTAssertEqual(QCloudCOSStorageClassDumpFromString(@"STANDARD"), QCloudCOSStorageStandard);
+    XCTAssertEqual(QCloudCOSStorageClassDumpFromString(@"STANDARD_IA"), QCloudCOSStorageStandardIA);
+    XCTAssertEqual(QCloudCOSStorageClassDumpFromString(@"ARCHIVE"), QCloudCOSStorageARCHIVE);
+    XCTAssertEqual(QCloudCOSStorageClassDumpFromString(@"MAZ_STANDARD"), QCloudCOSStorageMAZ_Standard);
+    XCTAssertEqual(QCloudCOSStorageClassDumpFromString(@"MAZ_STANDARD_IA"), QCloudCOSStorageMAZ_StandardIA);
+    XCTAssertEqual(QCloudCOSStorageClassDumpFromString(@"INTELLIGENT_TIERING"), QCloudCOSStorageINTELLIGENT_TIERING);
+    XCTAssertEqual(QCloudCOSStorageClassDumpFromString(@"MAZ_INTELLIGENT_TIERING"), QCloudCOSStorageMAZ_INTELLIGENT_TIERING);
+    XCTAssertEqual(QCloudCOSStorageClassDumpFromString(@"DEEP_ARCHIVE"), QCloudCOSStorageDEEP_ARCHIVE);
+}
+
+- (void)testStorageClassDumpFromString_InvalidString {
+    XCTAssertEqual(QCloudCOSStorageClassDumpFromString(@"INVALID_STORAGE"), QCloudCOSStorageStandard);
+}
+
+- (void)testStorageClassTransferToString_Express {
+    XCTAssertEqualObjects(QCloudCOSStorageClassTransferToString(QCloudCOSStorageEXPRESS), @"EXPRESS");
+    XCTAssertEqualObjects(QCloudCOSStorageClassTransferToString(QCloudCOSStorageMAZ_EXPRESS), @"MAZ_EXPRESS");
+    XCTAssertEqualObjects(QCloudCOSStorageClassTransferToString(QCloudCOSStorageEXPRESS_LITE), @"EXPRESS_LITE");
+    XCTAssertEqualObjects(QCloudCOSStorageClassTransferToString(QCloudCOSStorageMAZ_EXPRESS_LITE), @"MAZ_EXPRESS_LITE");
+}
+
+- (void)testStorageClassTransferToString_Cold {
+    XCTAssertEqualObjects(QCloudCOSStorageClassTransferToString(QCloudCOSStorageCOLD), @"COLD");
+    XCTAssertEqualObjects(QCloudCOSStorageClassTransferToString(QCloudCOSStorageMAZ_COLD), @"MAZ_COLD");
+}
+
+- (void)testStorageClassTransferToString_InvalidEnum {
+    XCTAssertNil(QCloudCOSStorageClassTransferToString(999));
+}
+
+- (void)testStorageClassRoundTrip_AllValues {
+    for (NSInteger i = QCloudCOSStorageStandard; i <= QCloudCOSStorageMAZ_EXPRESS_LITE; i++) {
+        NSString *str = QCloudCOSStorageClassTransferToString(i);
+        if (str) {
+            XCTAssertEqual(QCloudCOSStorageClassDumpFromString(str), i,
+                           @"Round trip failed for enum value %ld (string: %@)", (long)i, str);
+        }
+    }
+}
+
 @end

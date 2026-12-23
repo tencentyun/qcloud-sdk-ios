@@ -49,6 +49,11 @@ typedef NS_ENUM(NSInteger, QCloudCOSStorageClass) {
     QCloudCOSStorageDEEP_ARCHIVE = 7,
     QCloudCOSStorageCOLD = 8,
     QCloudCOSStorageMAZ_COLD = 9,
+    // Express 系列（白名单，仅支持 newcos）
+    QCloudCOSStorageEXPRESS = 10,
+    QCloudCOSStorageMAZ_EXPRESS = 11,
+    QCloudCOSStorageEXPRESS_LITE = 12,
+    QCloudCOSStorageMAZ_EXPRESS_LITE = 13,
 };
 
 FOUNDATION_EXTERN QCloudCOSStorageClass QCloudCOSStorageClassDumpFromString(NSString *key);
