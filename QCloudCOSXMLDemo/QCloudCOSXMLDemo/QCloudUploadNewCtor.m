@@ -7,10 +7,10 @@
 //
 
 #import "QCloudUploadNewCtor.h"
-#import "QCloudCOSXML/QCloudCOSXML.h"
+#import <QCloudCOSXML/QCloudCOSXML.h>
 #import "NSURL+FileExtension.h"
-#import "QCloudProgrameDefines.h"
-#import "QCloudLogger.h"
+#import <QCloudCore/QCloudProgrameDefines.h>
+#import <QCloudCore/QCloudLogger.h>
 @interface QCloudUploadNewCtor () <UIImagePickerControllerDelegate, UINavigationControllerDelegate>
 
 /// 上传图预览

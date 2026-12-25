@@ -3,11 +3,10 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 46;
+	objectVersion = 60;
 	objects = {
 
 /* Begin PBXBuildFile section */
-		0846D4FC31472DFAA0929803 /* Pods_QCloudCOSXMLDemoTests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 5AA61E20CD9596F16704FEEB /* Pods_QCloudCOSXMLDemoTests.framework */; };
 		1A1C1DB31ED4324400EF74AB /* QCloudCOSTransferTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 1A1C1DB21ED4324400EF74AB /* QCloudCOSTransferTests.m */; };
 		1AB143F11E601E0500830F93 /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 1AB143F01E601E0500830F93 /* main.m */; };
 		1AB143F41E601E0500830F93 /* AppDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = 1AB143F31E601E0500830F93 /* AppDelegate.m */; };
@@ -19,7 +18,11 @@
 		1AC3C2711EED368100B3151F /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 1AC3C2701EED368100B3151F /* Main.storyboard */; };
 		1AFD73241EED1EF5002A1CD2 /* QCloudUploadViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 1AFD73231EED1EF5002A1CD2 /* QCloudUploadViewController.m */; };
 		1AFD73271EED1EFF002A1CD2 /* QCloudDownloadViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 1AFD73261EED1EFF002A1CD2 /* QCloudDownloadViewController.m */; };
-		22C6C3B097E8839604635346 /* Pods_QCloudCOSXMLDemo.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 377CE75396849EA8EA9F77E1 /* Pods_QCloudCOSXMLDemo.framework */; };
+		469653AF30DE5C2200C0F6B8 /* QCloudCOSXML in Frameworks */ = {isa = PBXBuildFile; productRef = 469653AE30DE5C2200C0F6B8 /* QCloudCOSXML */; };
+		469653B130DE5C2200C0F6B8 /* QCloudCore_DNSLoader in Frameworks */ = {isa = PBXBuildFile; productRef = 469653B030DE5C2200C0F6B8 /* QCloudCore_DNSLoader */; };
+		4696543130E2422F00C0F6B8 /* QCloudQuic in Frameworks */ = {isa = PBXBuildFile; productRef = 4696543030E2422F00C0F6B8 /* QCloudQuic */; };
+		4696543330E2422F00C0F6B8 /* QCloudTrack_Beacon in Frameworks */ = {isa = PBXBuildFile; productRef = 4696543230E2422F00C0F6B8 /* QCloudTrack_Beacon */; };
+		4696543530E2422F00C0F6B8 /* QCloudTrack_Cls in Frameworks */ = {isa = PBXBuildFile; productRef = 4696543430E2422F00C0F6B8 /* QCloudTrack_Cls */; };
 		46CF22D02EE6C4E00038CE24 /* QCloudCOSCIRetryMockTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 46CF22CF2EE6C4E00038CE24 /* QCloudCOSCIRetryMockTests.m */; };
 		46CF22D22EE6FA020038CE24 /* test.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 46CF22D12EE6FA020038CE24 /* test.jpg */; };
 		46CF22D42EE9655E0038CE24 /* QCloudCOSXMLCIRetryTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 46CF22D32EE9655E0038CE24 /* QCloudCOSXMLCIRetryTests.m */; };
@@ -51,7 +54,6 @@
 		D22FB268246E303100C04C54 /* QCloudMyBucketListCtor.m in Sources */ = {isa = PBXBuildFile; fileRef = D22FB267246E303100C04C54 /* QCloudMyBucketListCtor.m */; };
 		D22FB26C246E3FBF00C04C54 /* QCCouldMyBucketCell.m in Sources */ = {isa = PBXBuildFile; fileRef = D22FB26B246E3FBF00C04C54 /* QCCouldMyBucketCell.m */; };
 		D22FB272246E8E2100C04C54 /* QCloudFileListCtor.m in Sources */ = {isa = PBXBuildFile; fileRef = D22FB271246E8E2100C04C54 /* QCloudFileListCtor.m */; };
-		D27BB8352DBB9AC100CE0D5A /* client.p12 in Resources */ = {isa = PBXBuildFile; fileRef = D27BB8342DBB9AC100CE0D5A /* client.p12 */; };
 		D27BB85A2DC0AC7100CE0D5A /* QCloudCOSXMLRetryTests.m in Sources */ = {isa = PBXBuildFile; fileRef = D27BB8592DC0AC7100CE0D5A /* QCloudCOSXMLRetryTests.m */; };
 		D2A999BE2BF62D230094C83B /* QCloudCOSXMLMateDataTestsV2.m in Sources */ = {isa = PBXBuildFile; fileRef = D2A999BD2BF62D230094C83B /* QCloudCOSXMLMateDataTestsV2.m */; };
 		D2AB7937258A03A100BD694F /* QCloudCOSXMLModelCoverage.m in Sources */ = {isa = PBXBuildFile; fileRef = D2AB7936258A03A100BD694F /* QCloudCOSXMLModelCoverage.m */; };
@@ -70,12 +72,12 @@
 		D2AD45472C3C09D1009A62FA /* QCloudUploadNewCtorOnce.xib in Resources */ = {isa = PBXBuildFile; fileRef = D2AD45462C3C09D1009A62FA /* QCloudUploadNewCtorOnce.xib */; };
 		D2AD45572C3D69A0009A62FA /* Network.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D2AD45552C3D69A0009A62FA /* Network.framework */; };
 		D2AD45582C3D69A0009A62FA /* CFNetwork.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D2AD45562C3D69A0009A62FA /* CFNetwork.framework */; };
+		D2AD455A2C3D69A0009A62FA /* UIKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D2AD45592C3D69A0009A62FA /* UIKit.framework */; };
 		D2B7008624721C9600F59994 /* BucketFileItemViewCell.m in Sources */ = {isa = PBXBuildFile; fileRef = D2B7008424721C9600F59994 /* BucketFileItemViewCell.m */; };
 		D2B7008A247220C800F59994 /* UIViewController+Loading.m in Sources */ = {isa = PBXBuildFile; fileRef = D2B70089247220C800F59994 /* UIViewController+Loading.m */; };
 		D2B7008E2472280400F59994 /* QCloudBucketContents+Addition.m in Sources */ = {isa = PBXBuildFile; fileRef = D2B7008D2472280400F59994 /* QCloudBucketContents+Addition.m */; };
 		D2B700912472379100F59994 /* QCloudDownLoadNewCtor.m in Sources */ = {isa = PBXBuildFile; fileRef = D2B700902472379100F59994 /* QCloudDownLoadNewCtor.m */; };
 		D2B700972472722200F59994 /* QCloudUploadNewCtor.m in Sources */ = {isa = PBXBuildFile; fileRef = D2B700962472722200F59994 /* QCloudUploadNewCtor.m */; };
-		D2F0587D27296FBC008FC1C1 /* QCloudTestUtility.m in Sources */ = {isa = PBXBuildFile; fileRef = D2F0587C27296FBC008FC1C1 /* QCloudTestUtility.m */; };
 		D2F0587E27296FBC008FC1C1 /* QCloudTestUtility.m in Sources */ = {isa = PBXBuildFile; fileRef = D2F0587C27296FBC008FC1C1 /* QCloudTestUtility.m */; };
 		EE0000000000000000000002 /* QCloudCOSExpressStorageTests.m in Sources */ = {isa = PBXBuildFile; fileRef = EE0000000000000000000001 /* QCloudCOSExpressStorageTests.m */; };
 /* End PBXBuildFile section */
@@ -91,7 +93,6 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
-		13FDF217431BD4E82C61D408 /* Pods_QCloudCOSXMLDemoTests5_0_3.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_QCloudCOSXMLDemoTests5_0_3.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		1A1C1DB21ED4324400EF74AB /* QCloudCOSTransferTests.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = QCloudCOSTransferTests.m; sourceTree = "<group>"; };
 		1AB143EC1E601E0500830F93 /* QCloudCOSXMLDemo.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = QCloudCOSXMLDemo.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		1AB143F01E601E0500830F93 /* main.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = main.m; sourceTree = "<group>"; };
@@ -111,19 +112,10 @@
 		1AFD73231EED1EF5002A1CD2 /* QCloudUploadViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = QCloudUploadViewController.m; sourceTree = "<group>"; };
 		1AFD73251EED1EFF002A1CD2 /* QCloudDownloadViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = QCloudDownloadViewController.h; sourceTree = "<group>"; };
 		1AFD73261EED1EFF002A1CD2 /* QCloudDownloadViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = QCloudDownloadViewController.m; sourceTree = "<group>"; };
-		2B93F0F97D5E976135E0AFE7 /* Pods_QCloudCOSXMLDemoTests5_1_2.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_QCloudCOSXMLDemoTests5_1_2.framework; sourceTree = BUILT_PRODUCTS_DIR; };
-		377CE75396849EA8EA9F77E1 /* Pods_QCloudCOSXMLDemo.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_QCloudCOSXMLDemo.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		46CF22CF2EE6C4E00038CE24 /* QCloudCOSCIRetryMockTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = QCloudCOSCIRetryMockTests.m; sourceTree = "<group>"; };
 		46CF22D12EE6FA020038CE24 /* test.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = test.jpg; sourceTree = "<group>"; };
 		46CF22D32EE9655E0038CE24 /* QCloudCOSXMLCIRetryTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = QCloudCOSXMLCIRetryTests.m; sourceTree = "<group>"; };
 		46CF27E82EFCDC0A0038CE24 /* QCloudCOSXMLBaseTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = QCloudCOSXMLBaseTests.m; sourceTree = "<group>"; };
-		48F9B6C387B20809888E5294 /* Pods-QCloudCOSXMLDemoUITests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-QCloudCOSXMLDemoUITests.release.xcconfig"; path = "Pods/Target Support Files/Pods-QCloudCOSXMLDemoUITests/Pods-QCloudCOSXMLDemoUITests.release.xcconfig"; sourceTree = "<group>"; };
-		4D40D10FFB554B7B26399262 /* Pods-QCloudCOSXMLDemoTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-QCloudCOSXMLDemoTests.release.xcconfig"; path = "Pods/Target Support Files/Pods-QCloudCOSXMLDemoTests/Pods-QCloudCOSXMLDemoTests.release.xcconfig"; sourceTree = "<group>"; };
-		4F699D8B78A45FB329DCD900 /* Pods_QCloudCOSXMLDemoTests5_0_0.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_QCloudCOSXMLDemoTests5_0_0.framework; sourceTree = BUILT_PRODUCTS_DIR; };
-		5AA61E20CD9596F16704FEEB /* Pods_QCloudCOSXMLDemoTests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_QCloudCOSXMLDemoTests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
-		6CC8AC54670D840118C7CCA7 /* Pods_QCloudCOSXMLDemoTests5_1_3.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_QCloudCOSXMLDemoTests5_1_3.framework; sourceTree = BUILT_PRODUCTS_DIR; };
-		6EA9F3C34ABACFEC7DD62D8B /* Pods_QCloudCOSXMLDemoUITests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_QCloudCOSXMLDemoUITests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
-		6F98B7F2A1115840A5C2B935 /* Pods_QCloudCOSXMLDemoTests5_2_0.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_QCloudCOSXMLDemoTests5_2_0.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		7F069E0921DDF7BC005F1AFA /* QCloudSTSPolicyTests.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = QCloudSTSPolicyTests.m; sourceTree = "<group>"; };
 		7F0A723C2488EBDF0063FE1E /* TestCommonDefine.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = TestCommonDefine.h; sourceTree = "<group>"; };
 		7F26A8E6213557200078097B /* QCloudCOSCSPTest.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = QCloudCOSCSPTest.m; sourceTree = "<group>"; };
@@ -132,9 +124,6 @@
 		7F41127C2338A92200A3276E /* SecretStorage.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SecretStorage.h; sourceTree = "<group>"; };
 		7F43AE95213932EA0025DD1B /* QCloudCSPCOSXMLTestUtility.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = QCloudCSPCOSXMLTestUtility.h; sourceTree = "<group>"; };
 		7F43AE96213932EA0025DD1B /* QCloudCSPCOSXMLTestUtility.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = QCloudCSPCOSXMLTestUtility.m; sourceTree = "<group>"; };
-		9654212306C795652741CD7D /* Pods-QCloudCOSXMLDemoUITests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-QCloudCOSXMLDemoUITests.debug.xcconfig"; path = "Pods/Target Support Files/Pods-QCloudCOSXMLDemoUITests/Pods-QCloudCOSXMLDemoUITests.debug.xcconfig"; sourceTree = "<group>"; };
-		97B41EAB32CF1E794485FFFD /* Pods_QCloudCOSXMLDemo_QCloudCOSXMLDemoTests5_2_0.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_QCloudCOSXMLDemo_QCloudCOSXMLDemoTests5_2_0.framework; sourceTree = BUILT_PRODUCTS_DIR; };
-		A08263B6E96481462EF19F6A /* Pods_QCloudCOSXMLDemoTests5_1_0.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_QCloudCOSXMLDemoTests5_1_0.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		A7CB0118246D5AB700D4DB53 /* QCloudCOSQuicTransferTest.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = QCloudCOSQuicTransferTest.m; sourceTree = "<group>"; };
 		A80802DE1FB945E800A7020E /* QCloudTestTempVariables.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = QCloudTestTempVariables.h; sourceTree = "<group>"; };
 		A80802DF1FB945E800A7020E /* QCloudTestTempVariables.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = QCloudTestTempVariables.m; sourceTree = "<group>"; };
@@ -157,8 +146,6 @@
 		A89945D12091D21300FEFF28 /* QCloudTaskImformation.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = QCloudTaskImformation.m; sourceTree = "<group>"; };
 		A8C56AA21F205F13007D845B /* NSString+UINCategory.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "NSString+UINCategory.h"; sourceTree = "<group>"; };
 		A8C56AA31F205F13007D845B /* NSString+UINCategory.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "NSString+UINCategory.m"; sourceTree = "<group>"; };
-		C4A3043A5CCC66AEB50EA9AE /* Pods-QCloudCOSXMLDemo.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-QCloudCOSXMLDemo.debug.xcconfig"; path = "Pods/Target Support Files/Pods-QCloudCOSXMLDemo/Pods-QCloudCOSXMLDemo.debug.xcconfig"; sourceTree = "<group>"; };
-		C95158B5B01F8A56A060B06C /* Pods_QCloudCOSXMLDemoTests5_0_1.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_QCloudCOSXMLDemoTests5_0_1.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		C9F2F31E2FCA920100A1D481 /* QCloudHEICContentTypeTests.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = QCloudHEICContentTypeTests.m; sourceTree = "<group>"; };
 		C9F2F3202FCA920100A1D481 /* test-multipart.heic */ = {isa = PBXFileReference; lastKnownFileType = file; path = "test-multipart.heic"; sourceTree = "<group>"; };
 		D217611B2D22829800D03957 /* QCloudAFLoader.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = QCloudAFLoader.h; sourceTree = "<group>"; };
@@ -177,7 +164,6 @@
 		D22FB26D246E40B900C04C54 /* PrefixHeader.pch */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = PrefixHeader.pch; sourceTree = "<group>"; };
 		D22FB270246E8E2100C04C54 /* QCloudFileListCtor.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = QCloudFileListCtor.h; sourceTree = "<group>"; };
 		D22FB271246E8E2100C04C54 /* QCloudFileListCtor.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = QCloudFileListCtor.m; sourceTree = "<group>"; };
-		D27BB8342DBB9AC100CE0D5A /* client.p12 */ = {isa = PBXFileReference; lastKnownFileType = file; path = client.p12; sourceTree = "<group>"; };
 		D27BB8592DC0AC7100CE0D5A /* QCloudCOSXMLRetryTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = QCloudCOSXMLRetryTests.m; sourceTree = "<group>"; };
 		D2A999BD2BF62D230094C83B /* QCloudCOSXMLMateDataTestsV2.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = QCloudCOSXMLMateDataTestsV2.m; sourceTree = "<group>"; };
 		D2AB7936258A03A100BD694F /* QCloudCOSXMLModelCoverage.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = QCloudCOSXMLModelCoverage.m; sourceTree = "<group>"; };
@@ -203,6 +189,7 @@
 		D2AD45462C3C09D1009A62FA /* QCloudUploadNewCtorOnce.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = QCloudUploadNewCtorOnce.xib; sourceTree = "<group>"; };
 		D2AD45552C3D69A0009A62FA /* Network.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Network.framework; path = System/Library/Frameworks/Network.framework; sourceTree = SDKROOT; };
 		D2AD45562C3D69A0009A62FA /* CFNetwork.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CFNetwork.framework; path = System/Library/Frameworks/CFNetwork.framework; sourceTree = SDKROOT; };
+		D2AD45592C3D69A0009A62FA /* UIKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UIKit.framework; path = System/Library/Frameworks/UIKit.framework; sourceTree = SDKROOT; };
 		D2B7008324721C9600F59994 /* BucketFileItemViewCell.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = BucketFileItemViewCell.h; sourceTree = "<group>"; };
 		D2B7008424721C9600F59994 /* BucketFileItemViewCell.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = BucketFileItemViewCell.m; sourceTree = "<group>"; };
 		D2B70088247220C800F59994 /* UIViewController+Loading.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "UIViewController+Loading.h"; sourceTree = "<group>"; };
@@ -217,12 +204,6 @@
 		D2F0587B27296FBC008FC1C1 /* QCloudTestUtility.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = QCloudTestUtility.h; sourceTree = "<group>"; };
 		D2F0587C27296FBC008FC1C1 /* QCloudTestUtility.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = QCloudTestUtility.m; sourceTree = "<group>"; };
 		EE0000000000000000000001 /* QCloudCOSExpressStorageTests.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = QCloudCOSExpressStorageTests.m; sourceTree = "<group>"; };
-		F2FFB526C25234819DB6C822 /* Pods-QCloudCOSXMLDemoTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-QCloudCOSXMLDemoTests.debug.xcconfig"; path = "Pods/Target Support Files/Pods-QCloudCOSXMLDemoTests/Pods-QCloudCOSXMLDemoTests.debug.xcconfig"; sourceTree = "<group>"; };
-		F3E9F7DE3343D4DD2A0004E1 /* Pods-QCloudCOSXMLDemo.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-QCloudCOSXMLDemo.release.xcconfig"; path = "Pods/Target Support Files/Pods-QCloudCOSXMLDemo/Pods-QCloudCOSXMLDemo.release.xcconfig"; sourceTree = "<group>"; };
-		F3ED2BCC59D2BD696DAAF0C1 /* Pods_QCloudCOSXMLDemoTests5_0_2.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_QCloudCOSXMLDemoTests5_0_2.framework; sourceTree = BUILT_PRODUCTS_DIR; };
-		F9A2A85E59C5058E9F7E178E /* Pods_QCloudCOSXMLDemoTests5_1_1.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_QCloudCOSXMLDemoTests5_1_1.framework; sourceTree = BUILT_PRODUCTS_DIR; };
-		FA1D338767EAC82C0E8421D2 /* Pods-QCloudCOSXMLDemo-QCloudCOSXMLDemoTests5.2.0.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-QCloudCOSXMLDemo-QCloudCOSXMLDemoTests5.2.0.release.xcconfig"; path = "Pods/Target Support Files/Pods-QCloudCOSXMLDemo-QCloudCOSXMLDemoTests5.2.0/Pods-QCloudCOSXMLDemo-QCloudCOSXMLDemoTests5.2.0.release.xcconfig"; sourceTree = "<group>"; };
-		FEB20D4D9D87BB9381835034 /* Pods-QCloudCOSXMLDemo-QCloudCOSXMLDemoTests5.2.0.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-QCloudCOSXMLDemo-QCloudCOSXMLDemoTests5.2.0.debug.xcconfig"; path = "Pods/Target Support Files/Pods-QCloudCOSXMLDemo-QCloudCOSXMLDemoTests5.2.0/Pods-QCloudCOSXMLDemo-QCloudCOSXMLDemoTests5.2.0.debug.xcconfig"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -230,9 +211,13 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				469653AF30DE5C2200C0F6B8 /* QCloudCOSXML in Frameworks */,
+				469653B130DE5C2200C0F6B8 /* QCloudCore_DNSLoader in Frameworks */,
+				4696543530E2422F00C0F6B8 /* QCloudTrack_Cls in Frameworks */,
 				D2AD45572C3D69A0009A62FA /* Network.framework in Frameworks */,
+				4696543130E2422F00C0F6B8 /* QCloudQuic in Frameworks */,
+				4696543330E2422F00C0F6B8 /* QCloudTrack_Beacon in Frameworks */,
 				D2AD45582C3D69A0009A62FA /* CFNetwork.framework in Frameworks */,
-				22C6C3B097E8839604635346 /* Pods_QCloudCOSXMLDemo.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -240,7 +225,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				0846D4FC31472DFAA0929803 /* Pods_QCloudCOSXMLDemoTests.framework in Frameworks */,
+				D2AD455A2C3D69A0009A62FA /* UIKit.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -253,11 +238,9 @@
 				46CF22D12EE6FA020038CE24 /* test.jpg */,
 				C9F2F3202FCA920100A1D481 /* test-multipart.heic */,
 				7F2923D42338ADB8008CE707 /* key.json */,
-				D27BB8342DBB9AC100CE0D5A /* client.p12 */,
 				1AB143EE1E601E0500830F93 /* QCloudCOSXMLDemo */,
 				1AB144081E601E0500830F93 /* QCloudCOSXMLDemoTests */,
 				1AB143ED1E601E0500830F93 /* Products */,
-				653460976F84B6E5D3700574 /* Pods */,
 				4BD76E968F422ED67FDC5B0D /* Frameworks */,
 			);
 			sourceTree = "<group>";
@@ -352,37 +335,10 @@
 			isa = PBXGroup;
 			children = (
 				D2AD45562C3D69A0009A62FA /* CFNetwork.framework */,
+				D2AD45592C3D69A0009A62FA /* UIKit.framework */,
 				D2AD45552C3D69A0009A62FA /* Network.framework */,
-				6EA9F3C34ABACFEC7DD62D8B /* Pods_QCloudCOSXMLDemoUITests.framework */,
-				6F98B7F2A1115840A5C2B935 /* Pods_QCloudCOSXMLDemoTests5_2_0.framework */,
-				97B41EAB32CF1E794485FFFD /* Pods_QCloudCOSXMLDemo_QCloudCOSXMLDemoTests5_2_0.framework */,
-				6CC8AC54670D840118C7CCA7 /* Pods_QCloudCOSXMLDemoTests5_1_3.framework */,
-				2B93F0F97D5E976135E0AFE7 /* Pods_QCloudCOSXMLDemoTests5_1_2.framework */,
-				F9A2A85E59C5058E9F7E178E /* Pods_QCloudCOSXMLDemoTests5_1_1.framework */,
-				A08263B6E96481462EF19F6A /* Pods_QCloudCOSXMLDemoTests5_1_0.framework */,
-				13FDF217431BD4E82C61D408 /* Pods_QCloudCOSXMLDemoTests5_0_3.framework */,
-				F3ED2BCC59D2BD696DAAF0C1 /* Pods_QCloudCOSXMLDemoTests5_0_2.framework */,
-				C95158B5B01F8A56A060B06C /* Pods_QCloudCOSXMLDemoTests5_0_1.framework */,
-				4F699D8B78A45FB329DCD900 /* Pods_QCloudCOSXMLDemoTests5_0_0.framework */,
-				377CE75396849EA8EA9F77E1 /* Pods_QCloudCOSXMLDemo.framework */,
-				5AA61E20CD9596F16704FEEB /* Pods_QCloudCOSXMLDemoTests.framework */,
 			);
 			name = Frameworks;
-			sourceTree = "<group>";
-		};
-		653460976F84B6E5D3700574 /* Pods */ = {
-			isa = PBXGroup;
-			children = (
-				C4A3043A5CCC66AEB50EA9AE /* Pods-QCloudCOSXMLDemo.debug.xcconfig */,
-				F3E9F7DE3343D4DD2A0004E1 /* Pods-QCloudCOSXMLDemo.release.xcconfig */,
-				9654212306C795652741CD7D /* Pods-QCloudCOSXMLDemoUITests.debug.xcconfig */,
-				48F9B6C387B20809888E5294 /* Pods-QCloudCOSXMLDemoUITests.release.xcconfig */,
-				FEB20D4D9D87BB9381835034 /* Pods-QCloudCOSXMLDemo-QCloudCOSXMLDemoTests5.2.0.debug.xcconfig */,
-				FA1D338767EAC82C0E8421D2 /* Pods-QCloudCOSXMLDemo-QCloudCOSXMLDemoTests5.2.0.release.xcconfig */,
-				F2FFB526C25234819DB6C822 /* Pods-QCloudCOSXMLDemoTests.debug.xcconfig */,
-				4D40D10FFB554B7B26399262 /* Pods-QCloudCOSXMLDemoTests.release.xcconfig */,
-			);
-			name = Pods;
 			sourceTree = "<group>";
 		};
 		7F2AFAAD2689BB1C006F2A46 /* TestUtility */ = {
@@ -520,18 +476,22 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 1AB144191E601E0500830F93 /* Build configuration list for PBXNativeTarget "QCloudCOSXMLDemo" */;
 			buildPhases = (
-				9985684AE5A7F7B42D827A19 /* [CP] Check Pods Manifest.lock */,
 				1AB143E81E601E0500830F93 /* Sources */,
 				1AB143E91E601E0500830F93 /* Frameworks */,
 				1AB143EA1E601E0500830F93 /* Resources */,
-				709385B18779BECF5C12C28D /* [CP] Copy Pods Resources */,
-				99F03360D1A6BB0589FB5A8F /* [CP] Embed Pods Frameworks */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 			);
 			name = QCloudCOSXMLDemo;
+			packageProductDependencies = (
+				469653AE30DE5C2200C0F6B8 /* QCloudCOSXML */,
+				469653B030DE5C2200C0F6B8 /* QCloudCore_DNSLoader */,
+				4696543030E2422F00C0F6B8 /* QCloudQuic */,
+				4696543230E2422F00C0F6B8 /* QCloudTrack_Beacon */,
+				4696543430E2422F00C0F6B8 /* QCloudTrack_Cls */,
+			);
 			productName = QCloudCOSXMLDemo;
 			productReference = 1AB143EC1E601E0500830F93 /* QCloudCOSXMLDemo.app */;
 			productType = "com.apple.product-type.application";
@@ -540,7 +500,6 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 1AB1441C1E601E0500830F93 /* Build configuration list for PBXNativeTarget "QCloudCOSXMLDemoTests" */;
 			buildPhases = (
-				1D59EE8D501B13C83D478AED /* [CP] Check Pods Manifest.lock */,
 				1AB144011E601E0500830F93 /* Sources */,
 				1AB144021E601E0500830F93 /* Frameworks */,
 				1AB144031E601E0500830F93 /* Resources */,
@@ -551,6 +510,8 @@
 				1AB144071E601E0500830F93 /* PBXTargetDependency */,
 			);
 			name = QCloudCOSXMLDemoTests;
+			packageProductDependencies = (
+			);
 			productName = QCloudCOSXMLDemoTests;
 			productReference = 1AB144051E601E0500830F93 /* QCloudCOSXMLDemoTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
@@ -566,12 +527,10 @@
 				TargetAttributes = {
 					1AB143EB1E601E0500830F93 = {
 						CreatedOnToolsVersion = 8.2.1;
-						DevelopmentTeam = 6RL39LH4U4;
 						ProvisioningStyle = Automatic;
 					};
 					1AB144041E601E0500830F93 = {
 						CreatedOnToolsVersion = 8.2.1;
-						DevelopmentTeam = RQ4XTMV76Q;
 						ProvisioningStyle = Automatic;
 						TestTargetID = 1AB143EB1E601E0500830F93;
 					};
@@ -587,6 +546,9 @@
 				Base,
 			);
 			mainGroup = 1AB143E31E601E0500830F93;
+			packageReferences = (
+				469653C030DE69F000C0F6B8 /* XCLocalSwiftPackageReference ".." */,
+			);
 			productRefGroup = 1AB143ED1E601E0500830F93 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
@@ -606,7 +568,6 @@
 				D2AD453C2C3C02B6009A62FA /* QCloudDownLoadNewCtorReuse.xib in Resources */,
 				1AC3C2711EED368100B3151F /* Main.storyboard in Resources */,
 				D2AD45412C3C02BF009A62FA /* QCloudDownLoadNewCtorOnce.xib in Resources */,
-				D27BB8352DBB9AC100CE0D5A /* client.p12 in Resources */,
 				D2AD452D2C3BE743009A62FA /* QCloudDownLoadNewCtorPermanent.xib in Resources */,
 				D2AD45432C3C0775009A62FA /* QCloudUploadNewCtorPermanent.xib in Resources */,
 				D2AD45472C3C09D1009A62FA /* QCloudUploadNewCtorOnce.xib in Resources */,
@@ -627,83 +588,6 @@
 		};
 /* End PBXResourcesBuildPhase section */
 
-/* Begin PBXShellScriptBuildPhase section */
-		1D59EE8D501B13C83D478AED /* [CP] Check Pods Manifest.lock */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputPaths = (
-				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
-				"${PODS_ROOT}/Manifest.lock",
-			);
-			name = "[CP] Check Pods Manifest.lock";
-			outputPaths = (
-				"$(DERIVED_FILE_DIR)/Pods-QCloudCOSXMLDemoTests-checkManifestLockResult.txt",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
-			showEnvVarsInLog = 0;
-		};
-		709385B18779BECF5C12C28D /* [CP] Copy Pods Resources */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-QCloudCOSXMLDemo/Pods-QCloudCOSXMLDemo-resources.sh",
-				"${PODS_CONFIGURATION_BUILD_DIR}/QCloudCOSXML/QCloudCOSXML.bundle",
-				"${PODS_CONFIGURATION_BUILD_DIR}/TencentCloudLogProducer/TencentCloudLogProducer.bundle",
-			);
-			name = "[CP] Copy Pods Resources";
-			outputPaths = (
-				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/QCloudCOSXML.bundle",
-				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/TencentCloudLogProducer.bundle",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-QCloudCOSXMLDemo/Pods-QCloudCOSXMLDemo-resources.sh\"\n";
-			showEnvVarsInLog = 0;
-		};
-		9985684AE5A7F7B42D827A19 /* [CP] Check Pods Manifest.lock */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputPaths = (
-				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
-				"${PODS_ROOT}/Manifest.lock",
-			);
-			name = "[CP] Check Pods Manifest.lock";
-			outputPaths = (
-				"$(DERIVED_FILE_DIR)/Pods-QCloudCOSXMLDemo-checkManifestLockResult.txt",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
-			showEnvVarsInLog = 0;
-		};
-		99F03360D1A6BB0589FB5A8F /* [CP] Embed Pods Frameworks */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-QCloudCOSXMLDemo/Pods-QCloudCOSXMLDemo-frameworks.sh",
-				"${PODS_ROOT}/../../QCloudQuic/Classes/QuicFramework/Tquic.framework",
-			);
-			name = "[CP] Embed Pods Frameworks";
-			outputPaths = (
-				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/Tquic.framework",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-QCloudCOSXMLDemo/Pods-QCloudCOSXMLDemo-frameworks.sh\"\n";
-			showEnvVarsInLog = 0;
-		};
-/* End PBXShellScriptBuildPhase section */
-
 /* Begin PBXSourcesBuildPhase section */
 		1AB143E81E601E0500830F93 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
@@ -713,7 +597,6 @@
 				A89945D22091D21300FEFF28 /* QCloudTaskImformation.m in Sources */,
 				D2AD452B2C3BDFF1009A62FA /* QCloudDownLoadNewCtorPermanent.m in Sources */,
 				D2AD453B2C3C02B6009A62FA /* QCloudDownLoadNewCtorReuse.m in Sources */,
-				D2F0587D27296FBC008FC1C1 /* QCloudTestUtility.m in Sources */,
 				A89945CF2091CF6A00FEFF28 /* QCloudDownloadFinishViewController.m in Sources */,
 				A801AD42201990DC004D1B9A /* QCloudTestTempVariables.m in Sources */,
 				D21761202D2282AB00D03957 /* QCloudAFLoaderTask.m in Sources */,
@@ -887,22 +770,20 @@
 		};
 		1AB1441A1E601E0500830F93 /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = C4A3043A5CCC66AEB50EA9AE /* Pods-QCloudCOSXMLDemo.debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
-				DEVELOPMENT_TEAM = 6RL39LH4U4;
+				DEVELOPMENT_TEAM = K493BAQ97J;
 				ENABLE_BITCODE = NO;
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "$(SRCROOT)/QCloudCOSXMLDemo/PrefixHeader.pch";
 				INFOPLIST_FILE = QCloudCOSXMLDemo/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
-				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
-				OTHER_LDFLAGS = (
+				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
-					"-ObjC",
+					"@executable_path/Frameworks",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.tencent.COSXMLDemo1;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -913,21 +794,19 @@
 		};
 		1AB1441B1E601E0500830F93 /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = F3E9F7DE3343D4DD2A0004E1 /* Pods-QCloudCOSXMLDemo.release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				DEVELOPMENT_TEAM = 6RL39LH4U4;
+				DEVELOPMENT_TEAM = K493BAQ97J;
 				ENABLE_BITCODE = NO;
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "$(SRCROOT)/QCloudCOSXMLDemo/PrefixHeader.pch";
 				INFOPLIST_FILE = QCloudCOSXMLDemo/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
-				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
-				OTHER_LDFLAGS = (
+				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
-					"-ObjC",
+					"@executable_path/Frameworks",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.tencent.COSXMLDemo1;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -938,24 +817,17 @@
 		};
 		1AB1441D1E601E0500830F93 /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = F2FFB526C25234819DB6C822 /* Pods-QCloudCOSXMLDemoTests.debug.xcconfig */;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
+				CLANG_MODULES_AUTOLINK = NO;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
-				DEVELOPMENT_TEAM = RQ4XTMV76Q;
+				DEVELOPMENT_TEAM = K493BAQ97J;
 				INFOPLIST_FILE = QCloudCOSXMLDemoTests/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
-				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
-				OTHER_LDFLAGS = (
+				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
-					"-l\"c++\"",
-					"-l\"z\"",
-					"-framework",
-					"\"Accelerate\"",
-					"-framework",
-					"\"CoreMedia\"",
-					"-framework",
-					"\"SystemConfiguration\"",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.tencent.qcloud.QCloudCOSXMLDemoTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -965,23 +837,16 @@
 		};
 		1AB1441E1E601E0500830F93 /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 4D40D10FFB554B7B26399262 /* Pods-QCloudCOSXMLDemoTests.release.xcconfig */;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
-				DEVELOPMENT_TEAM = RQ4XTMV76Q;
+				CLANG_MODULES_AUTOLINK = NO;
+				DEVELOPMENT_TEAM = K493BAQ97J;
 				INFOPLIST_FILE = QCloudCOSXMLDemoTests/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
-				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
-				OTHER_LDFLAGS = (
+				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
-					"-l\"c++\"",
-					"-l\"z\"",
-					"-framework",
-					"\"Accelerate\"",
-					"-framework",
-					"\"CoreMedia\"",
-					"-framework",
-					"\"SystemConfiguration\"",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.tencent.qcloud.QCloudCOSXMLDemoTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -1020,6 +885,36 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		469653C030DE69F000C0F6B8 /* XCLocalSwiftPackageReference ".." */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = "..";
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		469653AE30DE5C2200C0F6B8 /* QCloudCOSXML */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = QCloudCOSXML;
+		};
+		469653B030DE5C2200C0F6B8 /* QCloudCore_DNSLoader */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = QCloudCore_DNSLoader;
+		};
+		4696543030E2422F00C0F6B8 /* QCloudQuic */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = QCloudQuic;
+		};
+		4696543230E2422F00C0F6B8 /* QCloudTrack_Beacon */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = QCloudTrack_Beacon;
+		};
+		4696543430E2422F00C0F6B8 /* QCloudTrack_Cls */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = QCloudTrack_Cls;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 1AB143E41E601E0500830F93 /* Project object */;
 }

@@ -6,6 +6,7 @@
 //
 
 #import "QualityDataUploader.h"
+#import "QCloudSPMLinkShim.h"
 #import <QCloudCore/QCloudCore.h>
 #import <QCloudCore/QCloudAbstractRequest.h>
 #import <QCloudCore/QCloudHttpMetrics.h>
@@ -184,7 +185,7 @@ static NSString * sdkBridge = @"";
         );
     
     } else {
-        QCloudLogDebugE(@"Pod",@"please pod QCloudTrack");
+        QCloudLogDebugE(@"QCloudTrack", @"Beacon reporting requires the QCloudTrack_Beacon product");
     }
 }
 
@@ -397,10 +398,8 @@ static NSString * sdkBridge = @"";
     paramter[kQCloudQualityAppNameKey] =   [[[NSBundle mainBundle] infoDictionary] objectForKey:@"CFBundleName"];
     //当前网络状况
     paramter[kQCloudQualityNetworkTypeKey] = QCloudNetworkSituationToString([QCloudNetEnv shareEnv].currentNetStatus);
-#if defined(DEBUG) && DEBUG
-#else
+    if (QCloudIsDebug()) return;
     [self startReportWithEventKey:eventKey serviceKey:nil paramters:[paramter copy]];
-#endif
 }
 
 + (void)startReportWithEventKey:(NSString *)eventKey serviceKey:(NSString *)serviceKey paramters:(NSDictionary *)paramter {

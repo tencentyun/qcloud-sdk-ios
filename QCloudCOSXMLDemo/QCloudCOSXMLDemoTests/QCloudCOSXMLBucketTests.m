@@ -13,7 +13,7 @@
 #import <QCloudCore/QCloudCredential.h>
 
 #import "TestCommonDefine.h"
-#import "QCloudCOSXMLServiceUtilities.h"
+#import <QCloudCOSXML/QCloudCOSXMLServiceUtilities.h>
 #import "QCloudTestTempVariables.h"
 #import "QCloudCOSXMLTestUtility.h"
 #import "SecretStorage.h"

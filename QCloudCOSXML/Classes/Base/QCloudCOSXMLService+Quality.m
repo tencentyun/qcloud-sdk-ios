@@ -6,6 +6,7 @@
 //
 #define kQAUploadStrategy @(2)
 #import "QCloudCOSXMLService+Quality.h"
+#import "QCloudSPMLinkShim.h"
 #import <objc/runtime.h>
 
 #import <QCloudCore/QCloudCore.h>
@@ -42,15 +43,12 @@ NSString *const kQCloudDataAppReleaseKey = @"0IOS05O9HW7A9XPI";
 }
 
 + (void)initMTA:(QCloudServiceConfiguration *)configuration {
-        
-#if defined(DEBUG) && DEBUG
-#else
+    if (QCloudIsDebug()) return;
     NSMutableDictionary * commonParams = [self commonParams:nil];
     commonParams[@"sdk_bridge"] = configuration.bridge?:@"";
     [QualityDataUploader initCommonParams:commonParams];
     [QualityDataUploader trackBaseInfoToTrachCommonParams:commonParams];
     [QualityDataUploader startWithAppkey:kQCloudDataAppReleaseKey];
-#endif
 }
 
 +(NSMutableDictionary *)commonParams:(NSString *)appKey{

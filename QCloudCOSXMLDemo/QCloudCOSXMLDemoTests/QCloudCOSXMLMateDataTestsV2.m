@@ -8,31 +8,31 @@
 
 #import <XCTest/XCTest.h>
 
-#import "QCloudCOSXML.h"
+#import <QCloudCOSXML/QCloudCOSXML.h>
 #import "TestCommonDefine.h"
 #import "QCloudTestTempVariables.h"
 #import "QCloudCOSXMLTestUtility.h"
-#import "QCloudCOSXMLService+MateData.h"
+#import <QCloudCOSXML/QCloudCOSXMLService+MateData.h>
 #import "SecretStorage.h"
-#import "QCloudCOSXMLEndPoint.h"
+#import <QCloudCOSXML/QCloudCOSXMLEndPoint.h>
 #define kCOSImageBucketKey @"imgBucket"
-#import "QCloudBucket.h"
+#import <QCloudCOSXML/QCloudBucket.h>
 
-#import "QCloudCreateDatasetRequest.h"
-#import "QCloudCreateDatasetBindingRequest.h"
-#import "QCloudCreateFileMetaIndexRequest.h"
-#import "QCloudDatasetSimpleQueryRequest.h"
-#import "QCloudDeleteDatasetRequest.h"
-#import "QCloudDeleteDatasetBindingRequest.h"
-#import "QCloudDeleteFileMetaIndexRequest.h"
-#import "QCloudDescribeDatasetRequest.h"
-#import "QCloudDescribeDatasetBindingRequest.h"
-#import "QCloudDescribeDatasetBindingsRequest.h"
-#import "QCloudDescribeDatasetsRequest.h"
-#import "QCloudDescribeFileMetaIndexRequest.h"
-#import "QCloudUpdateDatasetRequest.h"
-#import "QCloudUpdateFileMetaIndexRequest.h"
-#import "QCloudDatasetFaceSearchRequest.h"
+#import <QCloudCOSXML/QCloudCreateDatasetRequest.h>
+#import <QCloudCOSXML/QCloudCreateDatasetBindingRequest.h>
+#import <QCloudCOSXML/QCloudCreateFileMetaIndexRequest.h>
+#import <QCloudCOSXML/QCloudDatasetSimpleQueryRequest.h>
+#import <QCloudCOSXML/QCloudDeleteDatasetRequest.h>
+#import <QCloudCOSXML/QCloudDeleteDatasetBindingRequest.h>
+#import <QCloudCOSXML/QCloudDeleteFileMetaIndexRequest.h>
+#import <QCloudCOSXML/QCloudDescribeDatasetRequest.h>
+#import <QCloudCOSXML/QCloudDescribeDatasetBindingRequest.h>
+#import <QCloudCOSXML/QCloudDescribeDatasetBindingsRequest.h>
+#import <QCloudCOSXML/QCloudDescribeDatasetsRequest.h>
+#import <QCloudCOSXML/QCloudDescribeFileMetaIndexRequest.h>
+#import <QCloudCOSXML/QCloudUpdateDatasetRequest.h>
+#import <QCloudCOSXML/QCloudUpdateFileMetaIndexRequest.h>
+#import <QCloudCOSXML/QCloudDatasetFaceSearchRequest.h>
 
 @interface QCloudCOSXMLMateDataTestsV2 : XCTestCase <QCloudSignatureProvider>
 @property (nonatomic, strong) NSString *appID;

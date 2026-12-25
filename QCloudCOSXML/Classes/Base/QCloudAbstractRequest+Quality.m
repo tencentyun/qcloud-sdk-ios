@@ -10,6 +10,7 @@
 #import <QCloudCore/QualityDataUploader.h>
 #import "QCloudCOSXMLVersion.h"
 #import "QCloudCOSXMLService+Quality.h"
+#if TARGET_OS_IOS
 #import "QCloudPhoneNetSDK.h"
 #import "QCloudPNDomainLookup.h"
 
@@ -17,6 +18,7 @@
 @property (nonatomic,strong)QCloudPNUdpTraceroute * traceroute;
 @property (nonatomic,strong)QCloudPNTcpPing * tcpPing;
 @end
+#endif
 
 @implementation QCloudAbstractRequest (Quality)
 + (void)load {
@@ -39,6 +41,7 @@
 
 - (void)__quality__notifyError:(NSError *)error {
     [self __quality__notifyError:error];
+#if TARGET_OS_IOS
     BOOL is4XX = error.code >= 400 && error.code <500;
     if (!is4XX && [self isKindOfClass:[QCloudHTTPRequest class]] && ((QCloudHTTPRequest *)self).runOnService.configuration.disableNetworkDetect == NO) {
         NSURL * errorURL = error.userInfo[@"NSErrorFailingURLKey"];
@@ -94,9 +97,10 @@
         }else{
             [QualityDataUploader trackSDKRequestFailWithRequest:self error:error params:[QCloudCOSXMLService commonParams:kQCloudDataAppReleaseKey]];
         }
-    }else{
-        [QualityDataUploader trackSDKRequestFailWithRequest:self error:error params:[QCloudCOSXMLService commonParams:kQCloudDataAppReleaseKey]];
+        return;
     }
+#endif
+    [QualityDataUploader trackSDKRequestFailWithRequest:self error:error params:[QCloudCOSXMLService commonParams:kQCloudDataAppReleaseKey]];
 }
 
 - (void)__quality__notifySuccess:(id)object {
@@ -104,6 +108,7 @@
     [QualityDataUploader trackSDKRequestSuccessWithRequest:self params:[QCloudCOSXMLService commonParams:kQCloudDataAppReleaseKey]];
 }
 
+#if TARGET_OS_IOS
 - (QCloudPNUdpTraceroute *)traceroute{
     return objc_getAssociatedObject(self, @"traceroute");
 }
@@ -119,5 +124,6 @@
 - (void)setTcpPing:(QCloudPNTcpPing *)tcpPing{
     objc_setAssociatedObject(self, @"tcpPing", tcpPing, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
 }
+#endif
 
 @end

@@ -1,3 +1,7 @@
+# 6.5.10
+1. 新版本仅通过 Swift Package Manager 分发，提供 11 个产品，支持 COSXML、Core、Track、HTTPDNS、CLS 和两种 Quic 版本。
+2. Core 和 COSXML 支持 arm64 与 x86_64 模拟器。Quic 和 CLS 支持 arm64 真机及 x86_64 模拟器。
+
 # 6.5.9
 1. 新增 .heic 后缀到 image/heic 的 MIME 映射，支持未显式指定 Content-Type 时正确识别
 2. 支持 Express/ExpressLite 及冷存储单 AZ、多 AZ 枚举，上传、拷贝及返回解析透传对应存储类型

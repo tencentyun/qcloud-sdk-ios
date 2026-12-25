@@ -15,9 +15,9 @@
 #define HTTPServiceKey @"HTTPService"
 #define TRANSFER_TEST_BUCKET_KEY @"tf"
 #import "SecretStorage.h"
-#import <QCloudCOSXMLService.h>
-#import <QCloudGenerateSnapshotConfiguration.h>
-#import "QCloudDeleteObjectTaggingRequest.h"
+#import <QCloudCOSXML/QCloudCOSXMLService.h>
+#import <QCloudCOSXML/QCloudGenerateSnapshotConfiguration.h>
+#import <QCloudCOSXML/QCloudDeleteObjectTaggingRequest.h>
 
 static NSString *QCloudTransferPicURL(NSString *path) {
     return [NSString stringWithFormat:@"http://examplebucket-1250000000.picsh.%@/%@", QCloudDomainMyQCloud(), path];

@@ -1,0 +1,5 @@
+framework module QCloudTrackCLS {
+  umbrella header "QCloudTrackCLS.h"
+  export *
+  module * { export * }
+}

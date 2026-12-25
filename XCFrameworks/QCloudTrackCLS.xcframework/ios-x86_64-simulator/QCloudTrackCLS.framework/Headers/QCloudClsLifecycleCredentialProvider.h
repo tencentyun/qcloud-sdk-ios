@@ -1,0 +1,1 @@
+#import <QCloudTrack/QCloudClsLifecycleCredentialProvider.h>

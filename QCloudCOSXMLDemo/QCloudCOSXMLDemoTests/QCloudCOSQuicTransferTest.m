@@ -8,7 +8,7 @@
 
 #import <TargetConditionals.h>
 
-#if !TARGET_OS_SIMULATOR
+#if !TARGET_OS_SIMULATOR && __has_include(<QCloudQuic/QCloudQuic.h>)
 #import <XCTest/XCTest.h>
 #import <QCloudCore/QCloudCore.h>
 #import <QCloudCOSXML/QCloudCOSXML.h>

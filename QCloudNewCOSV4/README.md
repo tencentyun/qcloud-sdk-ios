@@ -23,14 +23,7 @@
 ### SDK 配置
 
 #### SDK 导入
-您可以通过cocoapods或者下载打包好的动态库的方式来集成SDK。在这里我们推荐您使用cocoapods的方式来进行导入。
-##### 使用Cocoapods导入(推荐)
-
-在Podfile文件中使用：
-
-~~~
-pod 'QCloduCOSNewV4'
-~~~
+V4 仅供历史项目参考，已停止发布。新项目请按[仓库集成说明](../README.md)通过 Swift Package Manager 接入 COS XML SDK。
 
 ##### 使用打包好的动态库导入
 

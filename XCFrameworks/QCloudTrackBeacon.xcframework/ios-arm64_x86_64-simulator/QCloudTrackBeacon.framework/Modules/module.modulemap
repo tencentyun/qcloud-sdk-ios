@@ -1,0 +1,5 @@
+framework module QCloudTrackBeacon {
+  umbrella header "QCloudTrackBeacon.h"
+  export *
+  module * { export * }
+}

@@ -14,8 +14,8 @@
 #import "QCloudDownLoadNewCtorPermanent.h"
 #import "QCloudDownLoadNewCtorOnce.h"
 #import "QCloudDownLoadNewCtorReuse.h"
-#import "QCloudPhoneNetSDK.h"
-#import "QCloudPNDomainLookup.h"
+#import <QCloudCore/QCloudPhoneNetSDK.h>
+#import <QCloudCore/QCloudPNDomainLookup.h>
 @interface RootViewController (){
     QCloudPNTcpPing * _tcpPing;
     QCloudPNUdpTraceroute * _udpTraceroute;

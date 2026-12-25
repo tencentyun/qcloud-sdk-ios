@@ -23,7 +23,7 @@
 //  4. SDK 生成签名（credential 存在）
 
 #import <XCTest/XCTest.h>
-#import "QCloudCOSXML.h"
+#import <QCloudCOSXML/QCloudCOSXML.h>
 
 #pragma mark - 测试用域名常量
 

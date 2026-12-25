@@ -10,9 +10,9 @@
 #import "BucketFileItemViewCell.h"
 #import "QCloudDownLoadNewCtor.h"
 #import "QCloudUploadNewCtor.h"
-#import "QCloudCOSXMLService+ImageHelper.h"
-#import "QCloudDescribeMediaInfo.h"
-#import "QCloudGenerateSnapshotConfiguration.h"
+#import <QCloudCOSXML/QCloudCOSXMLService+ImageHelper.h>
+#import <QCloudCOSXML/QCloudDescribeMediaInfo.h>
+#import <QCloudCOSXML/QCloudGenerateSnapshotConfiguration.h>
 NSString *const BUCKET_FILE_ITEM_VIEW_CELL = @"BucketFileItemViewCell";
 
 NSString *const BUCKET_PREFIXES_ITEM_VIEW_CELL = @"UITableViewCell";

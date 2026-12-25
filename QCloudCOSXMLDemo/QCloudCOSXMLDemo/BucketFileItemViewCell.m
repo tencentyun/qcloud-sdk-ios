@@ -7,7 +7,7 @@
 //
 
 #import "BucketFileItemViewCell.h"
-#import <NSDate+QCloudInternetDateTime.h>
+#import <QCloudCore/NSDate+QCloudInternetDateTime.h>
 
 @interface BucketFileItemViewCell ()
 @property (strong, nonatomic) UILabel *labFileName;

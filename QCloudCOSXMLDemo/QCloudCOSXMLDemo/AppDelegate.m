@@ -13,12 +13,12 @@
 #import <UserNotifications/UserNotifications.h>
 #import "SecretStorage.h"
 #import "QCloudMyBucketListCtor.h"
-//#import "QCloudTrackCLS.h"
+//#import <QCloudTrack/QCloudTrackCLS.h>
 #import "RootViewController.h"
-#import "QCloudLoaderManager.h"
+#import <QCloudCore/QCloudLoaderManager.h>
 #import "QCloudAFLoader.h"
-#import "QCloudCore/QCloudCLSLoggerOutput.h"
-//#import "QCloudHTTPDNSLoader.h"
+#import <QCloudCore/QCloudCLSLoggerOutput.h>
+//#import <QCloudCore/QCloudHTTPDNSLoader.h>
 
 @interface AppDelegate () <QCloudSignatureProvider>
 
@@ -77,7 +77,7 @@
     } length:16];
     [QCloudLogger sharedLogger].aesKey = keyData;
     [QCloudLogger sharedLogger].aesIv = ivData;
-#if !TARGET_OS_SIMULATOR
+#if !TARGET_OS_SIMULATOR && __has_include(<QCloudTrackCLS/QCloudTrackCLS.h>)
     QCloudCLSLoggerOutput * clsOutput = [[QCloudCLSLoggerOutput alloc]initWithTopicId:@"5edf1c8b-160c-43d5-8506-0a8621a3fa73" endpoint:@"ap-guangzhou.cls.tencentcs.com"];
 //    [clsOutput setupPermanentCredentialsSecretId:@"" secretKey:@""];
     [clsOutput setupCredentialsRefreshBlock:^QCloudCredential * _Nonnull{

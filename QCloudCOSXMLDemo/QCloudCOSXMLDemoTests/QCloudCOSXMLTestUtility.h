@@ -6,7 +6,7 @@
 //  Copyright © 2017 Tencent. All rights reserved.
 //
 
-#import "QCloudCOSXMLVersion.h"
+#import <QCloudCOSXML/QCloudCOSXMLVersion.h>
 
 //#if QCloudCoreModuleVersionNumber >= 502000
 #import "QCloudTestUtility.h"

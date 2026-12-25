@@ -12,7 +12,7 @@
 #import <QCloudCOSXML/QCloudCOSXML.h>
 #import <QCloudCOSXML/QCloudCompleteMultipartUploadInfo.h>
 #import "SecretStorage.h"
-#import "QCloudGetDiscernMediaJobsRequest.h"
+#import <QCloudCOSXML/QCloudGetDiscernMediaJobsRequest.h>
 #define TEST_BUCKET @"test-12345678"
 @interface QCloudCOSXMLExceptionCoverage : XCTestCase
 

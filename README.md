@@ -1,69 +1,123 @@
-# 腾讯云 存储SDK for iOS
+# 腾讯云对象存储（COS）iOS SDK
 
-![XCTest](https://github.com/tencentyun/qcloud-sdk-ios/workflows/XCTest/badge.svg)
+使用 Swift 或 Objective-C 在应用中上传、下载和管理 COS 对象。首次接入建议选择 `QCloudCOSXML`。如果只需要基础上传和下载功能，可以选择 `QCloudCOSXML_Transfer`。
 
-## 前言  
-您可以在新建项目，配置好SDK或者在已有的项目中集成进SDK，或者先运行下Demo感受下SDK是如何运作的。下载Demo体验请前点击[Demo下载地址](https://github.com/tencentyun/qcloud-sdk-ios-samples.git)。  
+[iOS 接口文档](https://cloud.tencent.com/document/product/436/11280) · [示例项目](https://github.com/tencentyun/qcloud-sdk-ios-samples) · [更新记录](https://github.com/tencentyun/qcloud-sdk-ios/blob/master/CHANGELOG.md)
 
-使用我们的SDK前，您需要配置好开发环境：  
-- Xcode 7 或更新的版本
-- 运行环境为 iOS 8 以上       
+从 6.5.10 起，SDK 仅通过 Swift Package Manager（SPM）发布。使用 6.5.9 及更早版本的项目可参考[历史版本的 CocoaPods 集成](#历史版本的-cocoapods-集成)。
 
-本仓库中只包含了SDK的代码和docset格式的文档。如果需要更多的信息可以浏览腾讯云官网。具体SDK的文档在对应目录下的REAME.md中。
-## 产品列表
-当前仓库内提供的产品有:
-- 基于 COS JSON API 封装的 SDK
-- 基于 COS XML API 封装的 SDK
+## 通过 Swift Package Manager 集成
 
-## xcframework 支持
-提供xcframework打包脚本，可以自行打包。
-克隆本仓库到本地。
-执行以下命令：
-```
-chmod +x xcframework_build.sh
-source xcframework_build.sh
-```
-### framework 说明：
-* QCloudCore.xcframework 和 QCloudCOSXML.xcframework 为COS SDK核心组件，必须添加到项目中。
-* QCloudTrack.xcframework、COSBeaconAPI_Base.xcframework 为日志上报组件，与 COS 上传下载功能无关，可选使用。
+### 在 Xcode 中添加依赖
 
-执行结束后，可在仓库根目录看到 xcframework文件夹。
+1. 使用支持 Swift tools 5.9 或更高版本的 Xcode，选择 **File → Add Package Dependencies**。
+2. 输入仓库地址 `https://github.com/tencentyun/qcloud-sdk-ios.git`。
+3. 在 **Dependency Rule** 中选择 **Branch**，填写 `master`。如需固定到某次提交，可选择 **Commit** 并填写提交哈希。
+4. 点击 **Add Package**，选择所需产品并添加到 App 目标。默认的 `QCloudCOSXML` 已包含 Core 和 iOS 灯塔上报。
 
-## 集成SDK
-您可以通过Cocoapods集成、下载源代码或者使用我们打包好的动态库来进行SDK的集成工作。在这里我们推荐您使用Cocoapods的方式来进行集成。在您的podfile中加入需要集成的库即可。    
-如果需要使用基于XML封装的SDK:
-```
-pod 'QCloudCOSXML'
-```    
-如果需要使用基于V4封装的，重构后的SDK:
-```
-pod 'QCloudNewCOSV4'
-```
-其他的具体的集成方式进入该SDK所在的文件夹中，查看README可以详见具体库的文档。
+### 在 Swift 包中添加依赖
 
-## 接口说明
+如果你的应用模块本身是 Swift 包，可在 `Package.swift` 中声明远程依赖。将 `YourApp` 替换为实际的目标名称。
 
-SDK 包含的 COS 接口说明请查看官网的 [iOS 接口文档](https://cloud.tencent.com/document/product/436/11280)。
+```swift
+// swift-tools-version:5.9
+import PackageDescription
 
-## 文档集成
-我们提供了docset格式的文档，在仓库的Documents目录中，或者可以从release中下载。您可以直接使用Dash来打开。也可以将文档集成到Xcode中去。
-### 集成文档到Xcode
-您只需要docset格式的文档移动至 ~/Library/Developer/Shared/Documentation/DocSets文件夹中，然后重启Xcode即可将文档安装至Xcode中。安装成功后可以在Xcode的Help-Documentation and API Reference中查看。您也可以使用命令行完成这一过程
-```
- $ cd docset所在路径
-```
-```
- $ mkdir -p ~/Library/Developer/Shared/Documentation/DocSets
-```
-```
- $ mv com.tencent.qcloudcosxml.ios.docset ~/Library/Developer/Shared/Documentation/DocSets
+let package = Package(
+    name: "YourApp",
+    platforms: [.iOS(.v15)],
+    dependencies: [
+        .package(url: "https://github.com/tencentyun/qcloud-sdk-ios.git", branch: "master")
+    ],
+    targets: [
+        .target(name: "YourApp", dependencies: [
+            .product(name: "QCloudCOSXML", package: "qcloud-sdk-ios")
+        ])
+    ]
+)
 ```
 
-## iOS9适配
-我们的SDK是运行在HTTP上的。由于iOS9之后苹果引入App Transport Security (ATS)特性，集成SDK的APP需要一些额外的步骤来适配iOS9和以上的系统。   
+## 选择产品
 
-在集成SDK的APP的info.plist中需要添加如下代码：
+| SPM 产品 | 历史 CocoaPods 名称 | 能力 |
+|---|---|---|
+| `QCloudCOSXML` | `QCloudCOSXML` | 全量 COS 接口，iOS 默认集成灯塔 |
+| `QCloudCOSXML_Slim` | `QCloudCOSXML/Slim` | 全量 COS 接口，不含灯塔 |
+| `QCloudCOSXML_Transfer` | `QCloudCOSXML/Transfer` | 基础传输，不含灯塔 |
+| `QCloudCore` | `QCloudCore` | 基础能力，iOS 默认集成灯塔 |
+| `QCloudCore_WithoutMTA` | `QCloudCore/WithoutMTA` | 基础能力，不含灯塔 |
+| `QCloudCore_DNSLoader` | `QCloudCore/DNSLoader` | Core 基础能力和 HTTPDNS |
+| `QCloudTrack` | `QCloudTrack` | 上报基础能力 |
+| `QCloudTrack_Beacon` | `QCloudTrack/Beacon` | 灯塔上报 |
+| `QCloudTrack_Cls` | `QCloudTrack/Cls` | CLS 上报，包含腾讯云日志上报库和隐私清单 |
+| `QCloudQuic` | `QCloudQuic` | 默认 Tquic 95.4624.0 |
+| `QCloudQuic_v83` | `QCloudQuic/v83` | Tquic 83.4100.3 |
+
+同一 App 目标请选择一种 COSXML 产品和至多一种 Quic 版本。HTTPDNS、CLS 和灯塔可以按需添加。例如，选择 `QCloudCOSXML_Slim` 和 `QCloudCore_DNSLoader`，即可使用完整 COS 接口及 HTTPDNS，同时不引入灯塔。
+
+### 导入模块
+
+| 能力 | Swift | Objective-C |
+|---|---|---|
+| 全量、Slim | `import QCloudCOSXML` | `#import <QCloudCOSXML/QCloudCOSXML.h>` |
+| Transfer | `import QCloudCOSXML` | `#import <QCloudCOSXML/QCloudCOSXMLTransfer.h>` |
+| Core | `import QCloudCore` | `#import <QCloudCore/QCloudCore.h>` |
+| HTTPDNS | `import QCloudCore` | `#import <QCloudCore/QCloudHTTPDNSLoader.h>` |
+| Track | `import QCloudTrack` | `#import <QCloudTrack/QCloudTrack.h>` |
+| 灯塔 | `import QCloudTrack` | `#import <QCloudTrack/QCloudTrackBeacon.h>` |
+| CLS | `import QCloudTrack` | `#import <QCloudTrack/QCloudTrackCLS.h>` |
+| Quic | `import QCloudQuic` | `#import <QCloudQuic/QCloudQuic.h>` |
+
+### 平台与架构
+
+| 产品 | iOS 真机 arm64 | 模拟器 arm64 | 模拟器 x86_64 | 原生 macOS |
+|---|---|---|---|---|
+| 全量、Slim、Transfer、Core、Core WithoutMTA | 支持 | 支持 | 支持 | 支持 |
+| HTTPDNS、Track、Beacon | 支持 | 支持 | 支持 | 不支持 |
+| Quic、Quic v83、CLS | 支持 | 不支持 | 支持 | 不支持 |
+
+- Core 和 COSXML 的最低部署版本为 iOS 9.0 或 macOS 10.12。原生 macOS 应用不包含灯塔和 iOS 网络探测。
+- HTTPDNS 要求 iOS 11.0 及以上，默认 Quic 要求 iOS 10.0 及以上，Quic v83 要求 iOS 9.0 及以上。实际可用的最低版本还取决于所用 Xcode 和其他依赖。
+- 在 arm64 模拟器上，即使应用能启动，Quic 和 CLS 也无法使用。请从该模拟器目标移除这两个可选组件，并在 arm64 真机或 x86_64 模拟器上验证相关功能。
+
+## 历史版本的 CocoaPods 集成
+
+已有项目可继续使用已发布的历史版本。请保留原有的 `Podfile.lock`，在 `Podfile` 中按需选择上表中的 Pod 或 subspec。各模块的版本号可能不同，具体以所选版本的 podspec 为准。
+
+以下示例使用全量 COSXML 6.5.7。将 `YourApp` 替换为实际的 App 目标名。
+
+```ruby
+target 'YourApp' do
+  pod 'QCloudCOSXML', '6.5.7'
+end
 ```
+
+如需去掉灯塔，将示例中的依赖替换为 `pod 'QCloudCOSXML/Slim', '6.5.7'`。仅使用基础传输时，改用 `pod 'QCloudCOSXML/Transfer', '6.5.7'`。
+
+在 `Podfile` 所在目录执行 `pod install`，然后用 Xcode 打开生成的 `.xcworkspace`。迁移到 SPM 时，先移除同一 App 目标中对应的 QCloud Pods 并执行 `pod install`，再添加上表中对应的 SPM 产品，避免重复链接。历史版本 `QCloudNewCOSV4` 不在 SPM 包中。
+
+## 开发与调试
+
+### 离线文档和代码片段
+
+- [离线文档](https://github.com/tencentyun/qcloud-sdk-ios/tree/master/Documents)可使用 Dash 打开。也可将 `.docset` 文件复制到 `~/Library/Developer/Shared/Documentation/DocSets/`，重启 Xcode 后查看。
+- 将[代码片段](https://github.com/tencentyun/qcloud-sdk-ios/tree/master/CodeSnippets)中的 `.codesnippet` 文件复制到 `~/Library/Developer/Xcode/UserData/CodeSnippets/`，重启 Xcode 后输入 `cos` 即可查看补全选项。
+
+### 日志
+
+SDK 默认不在控制台输出日志。调试时可在 Xcode 的 **Edit Scheme → Run → Arguments → Environment Variables** 中添加 `QCloudLogLevel`，将值设为 `6` 可查看全部调试日志。
+
+如果需要关闭日志查看弹窗，可以在应用启动时设置以下选项。
+
+```objc
+[QCloudLogManager sharedInstance].shouldShowLog = NO;
+```
+
+### HTTP 兼容配置
+
+使用 HTTPS 的应用无需添加以下例外。历史应用如仍需通过 HTTP 访问 `myqcloud.com`，可在应用的 `Info.plist` 中配置相应域名的 App Transport Security 例外。
+
+```xml
 <key>NSAppTransportSecurity</key>
 	<dict>
 		<key>NSExceptionDomains</key>
@@ -79,28 +133,6 @@ SDK 包含的 COS 接口说明请查看官网的 [iOS 接口文档](https://clou
 	</dict>
 ```
 
-## 日志
-默认情况下，SDK内部的日志并不会直接输出到控制台中。在Debug等情况下需要查看日志的话，可以设置对应的环境变量开启。开启的具体方式为：在Xcode左上角选择点击当前的target-Edit Scheme-在Enviriments Variables中填入QCloudLogLevel这个环境变量，如果需要输出所有debug信息，那么将值设置为6。
-![](http://picturebad-1253653367.coscd.myqcloud.com/134C210F-6682-4BDF-A801-E146263150D0.png)
-
-为了方便排查问题以及查看SDK日志，在app启动时会检测剪贴板字符串是否为“##qcloud-cos-log-ispct##”，如果是（不会对字符串本身进行任何操作），则会弹出日志alert，进行日志查看以及上传；
-也可以手动关闭此功能
-
-```
-[QCloudLogManager sharedInstance].shouldShowLog = NO;
-```
-
-
-## 代码块 Code Snippet
-为了提升用户体验和减少出错的概率，对于一些常见的接口我们提供了 XCode 中可以使用的代码块，将这些代码块集成进 XCode 以后，可以直接调用代码块来填充代码，减少重复的工作量。    
-
-集成方式: 将 CodeSnippets 文件夹下，所需要的代码块文件(以.codesnippet结尾)复制到以下文件夹中（可以在Finder里按 Command+Shift+G，填入路径跳转）
-```
-~/Library/Developer/Xcode/UserData/CodeSnippets
-```   
-
-集成后，重启 XCode ，并且输入快捷方式(例如 cos )，即可弹出对应的填充选项，直接填充完成该操作所需的基本代码, 按回车直接填充。
-![](http://imagebad-1253653367.cosgz.myqcloud.com/code-snippet.png  )
 ## License
 Tencent Cloud SDK for iOS and samples are released under the MIT license.
 ~~~

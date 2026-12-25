@@ -7,9 +7,9 @@
 //
 
 #import "QCloudUploadNewCtorOnce.h"
-#import "QCloudCOSXML/QCloudCOSXML.h"
+#import <QCloudCOSXML/QCloudCOSXML.h>
 #import "NSURL+FileExtension.h"
-#import "QCloudProgrameDefines.h"
+#import <QCloudCore/QCloudProgrameDefines.h>
 @interface QCloudUploadNewCtorOnce () <UIImagePickerControllerDelegate, UINavigationControllerDelegate>
 
 /// 上传图预览

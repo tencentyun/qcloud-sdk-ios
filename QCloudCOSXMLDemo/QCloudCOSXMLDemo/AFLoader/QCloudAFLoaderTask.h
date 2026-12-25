@@ -7,7 +7,7 @@
 //
 
 #import <Foundation/Foundation.h>
-#import "QCloudCustomLoader.h"
+#import <QCloudCore/QCloudCustomLoader.h>
 NS_ASSUME_NONNULL_BEGIN
 
 @interface QCloudAFLoaderTask : QCloudCustomLoaderTask

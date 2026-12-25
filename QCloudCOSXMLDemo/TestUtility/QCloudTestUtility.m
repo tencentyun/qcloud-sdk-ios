@@ -6,7 +6,7 @@
 //
 
 #import "QCloudTestUtility.h"
-#import "QCloudFileUtils.h"
+#import <QCloudCore/QCloudFileUtils.h>
 @implementation QCloudTestUtility
 
 + (NSString *)tempFileWithSize:(NSInteger)size unit:(QCloudTestFileUnit)unit {

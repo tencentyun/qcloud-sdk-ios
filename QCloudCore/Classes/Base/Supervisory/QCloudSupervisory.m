@@ -8,7 +8,7 @@
 
 #import "QCloudSupervisory.h"
 #import "QCloudSupervisorySession.h"
-#import "QcloudObjectModel.h"
+#import "QCloudObjectModel.h"
 #import "QCloudSupervisoryRecord.h"
 #import "QCloudHTTPRequest.h"
 #import "QCloudFileUtils.h"

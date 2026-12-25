@@ -7,7 +7,7 @@
 
 #import "QCloudCLSLoggerOutput.h"
 #import "QCloudLogModel.h"
-#import "NSDate+QCloud.h"
+#import "NSDate+QCLOUD.h"
 NSString * const QCloudTrackCosSdkLog = @"qcloud_track_cos_sdk_log";
 @interface QCloudCLSLoggerOutput ()
 @property (nonatomic,strong)id clsService;

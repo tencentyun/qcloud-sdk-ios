@@ -8,16 +8,16 @@
 
 #import <XCTest/XCTest.h>
 
-#import "QCloudCOSXML.h"
+#import <QCloudCOSXML/QCloudCOSXML.h>
 #import "TestCommonDefine.h"
 #import "QCloudTestTempVariables.h"
 #import "QCloudCOSXMLTestUtility.h"
-#import "QCloudCOSXMLService+MateData.h"
+#import <QCloudCOSXML/QCloudCOSXMLService+MateData.h>
 #import "SecretStorage.h"
-#import "QCloudCOSXMLEndPoint.h"
+#import <QCloudCOSXML/QCloudCOSXMLEndPoint.h>
 #define kCOSImageBucketKey @"imgBucket"
-#import "QCloudBucket.h"
-#import "QCloudHTTPRetryHanlder.h"
+#import <QCloudCOSXML/QCloudBucket.h>
+#import <QCloudCore/QCloudHTTPRetryHanlder.h>
 
 @interface QCloudCOSXMLRetryTests : XCTestCase <QCloudSignatureProvider>
 @property (nonatomic, strong) NSString *appID;

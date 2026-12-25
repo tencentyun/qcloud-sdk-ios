@@ -7,11 +7,11 @@
 
 #import <XCTest/XCTest.h>
 #import <QCloudCore/QCloudCore.h>
-#import "QCloudCOSXML.h"
-#import "QCloudCOSXMLEndPoint.h"
-#import "QCloudLogManager.h"
-#import "QCloudCOSStorageClassEnum.h"
-#import "QCloudGetServiceRequest+Custom.h"
+#import <QCloudCOSXML/QCloudCOSXML.h>
+#import <QCloudCOSXML/QCloudCOSXMLEndPoint.h>
+#import <QCloudCOSXML/QCloudLogManager.h>
+#import <QCloudCOSXML/QCloudCOSStorageClassEnum.h>
+#import <QCloudCOSXML/QCloudGetServiceRequest+Custom.h>
 
 static NSString * const kServiceWithDetect = @"quality_test_with_detect";
 static NSString * const kServiceStrategyDefault = @"strategy_default";

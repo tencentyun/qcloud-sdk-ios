@@ -7,9 +7,9 @@
 //
 
 #import "QCloudUploadNewCtorPermanent.h"
-#import "QCloudCOSXML/QCloudCOSXML.h"
+#import <QCloudCOSXML/QCloudCOSXML.h>
 #import "NSURL+FileExtension.h"
-#import "QCloudProgrameDefines.h"
+#import <QCloudCore/QCloudProgrameDefines.h>
 @interface QCloudUploadNewCtorPermanent () <UIImagePickerControllerDelegate, UINavigationControllerDelegate,QCloudSignatureProvider>
 
 /// 上传图预览

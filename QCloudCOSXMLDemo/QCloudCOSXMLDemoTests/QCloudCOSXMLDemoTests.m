@@ -13,18 +13,18 @@
 #import "QCloudTestTempVariables.h"
 #import "QCloudCOSXMLTestUtility.h"
 #import "SecretStorage.h"
-#import "QCloudPostVideoRecognitionRequest.h"
-#import "QCloudBatchimageRecognitionRequest.h"
-#import "QCloudGetImageRecognitionRequest.h"
-#import "QCloudPostDocRecognitionRequest.h"
-#import "QCloudGetDocRecognitionRequest.h"
-#import "QCloudPostWebRecognitionRequest.h"
-#import "QCloudGetWebRecognitionRequest.h"
-#import "QCloudPostTextRecognitionRequest.h"
-#import "QCloudGetAudioRecognitionRequest.h"
-#import "QCloudPostAudioRecognitionRequest.h"
-#import "QCloudGetTextRecognitionRequest.h"
-#import "QCloudCommonRequest.h"
+#import <QCloudCOSXML/QCloudPostVideoRecognitionRequest.h>
+#import <QCloudCOSXML/QCloudBatchimageRecognitionRequest.h>
+#import <QCloudCOSXML/QCloudGetImageRecognitionRequest.h>
+#import <QCloudCOSXML/QCloudPostDocRecognitionRequest.h>
+#import <QCloudCOSXML/QCloudGetDocRecognitionRequest.h>
+#import <QCloudCOSXML/QCloudPostWebRecognitionRequest.h>
+#import <QCloudCOSXML/QCloudGetWebRecognitionRequest.h>
+#import <QCloudCOSXML/QCloudPostTextRecognitionRequest.h>
+#import <QCloudCOSXML/QCloudGetAudioRecognitionRequest.h>
+#import <QCloudCOSXML/QCloudPostAudioRecognitionRequest.h>
+#import <QCloudCOSXML/QCloudGetTextRecognitionRequest.h>
+#import <QCloudCOSXML/QCloudCommonRequest.h>
 #define kCOSDemoBucketKey @"demo"
 
 @interface QCloudCOSXMLDemoTests : XCTestCase <QCloudSignatureProvider>

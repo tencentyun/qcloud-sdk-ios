@@ -1,0 +1,5 @@
+framework module QCloudHTTPDNSLoader {
+  umbrella header "QCloudHTTPDNSLoader.h"
+  export *
+  module * { export * }
+}

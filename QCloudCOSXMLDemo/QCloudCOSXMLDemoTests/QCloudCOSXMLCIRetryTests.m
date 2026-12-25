@@ -25,11 +25,11 @@
 //
 
 #import <XCTest/XCTest.h>
-#import "QCloudCOSXML.h"
+#import <QCloudCOSXML/QCloudCOSXML.h>
 #import "SecretStorage.h"
-#import "QCloudCOSXMLEndPoint.h"
-#import "QCloudDescribeDatasetRequest.h"
-#import "QCloudCOSXMLService+MateData.h"
+#import <QCloudCOSXML/QCloudCOSXMLEndPoint.h>
+#import <QCloudCOSXML/QCloudDescribeDatasetRequest.h>
+#import <QCloudCOSXML/QCloudCOSXMLService+MateData.h>
 
 #pragma mark - QCloudDescribeDatasetRequest 子类（用于测试）
 

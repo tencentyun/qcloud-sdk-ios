@@ -6,14 +6,11 @@
 //
 
 #import "QCloudBaseTrackService.h"
+#import "QCloudSPMLinkShim.h"
 
 @implementation QCloudBaseTrackService
-- (BOOL)isDebug{
-#if defined(DEBUG) && DEBUG
-    return YES;
-#else
-    return NO;
-#endif
+- (BOOL)isDebug {
+    return QCloudIsDebug();
 }
 
 - (void)reportWithEventCode:(NSString *)eventCode params:(NSDictionary *)params{

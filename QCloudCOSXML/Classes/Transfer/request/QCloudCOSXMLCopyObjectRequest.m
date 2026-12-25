@@ -9,6 +9,8 @@
 #import "QCloudCOSXMLCopyObjectRequest.h"
 #import "QCloudCOSXMLService.h"
 #import "QCloudPutObjectRequest.h"
+#import "QCloudPutObjectCopyRequest.h"
+#import "QCloudInitiateMultipartUploadRequest.h"
 #import "QCloudCOSXMLService+Transfer.h"
 
 #import "QCloudMultipartInfo.h"
